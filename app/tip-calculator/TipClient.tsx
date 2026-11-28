@@ -916,10 +916,6 @@ export default function TipClient() {
 
         </section>
 
-        <footer>
-          Free • No sign-up • Instant calculation • thenexoratools
-        </footer>
-
       </div>
 
       <style jsx>{`
