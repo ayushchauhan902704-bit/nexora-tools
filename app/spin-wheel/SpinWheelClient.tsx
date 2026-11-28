@@ -501,8 +501,6 @@ export default function SpinWheelClient() {
           <h3>Elimination Mode</h3>
           <p>Turn on Remove winner after each spin to automatically remove the selected entry. This is useful for elimination games, tournaments, classroom activities, and repeated winner selection.</p>
         </section>
-
-        <div className="footer">© {new Date().getFullYear()} thenexoratools.com</div>
       </div>
 
       <style jsx>{`
