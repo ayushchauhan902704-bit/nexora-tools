@@ -184,57 +184,57 @@ export default function RootLayout({
       >
         {children}
 
-        {/* 5-6 LINE GAP - Tool aur Footer ke beech */}
-        <div style={{ height: "90px", background: "#080b14" }} />
+        {/* 5-6 LINE GAP - Tool aur Footer ke beech - White */}
+        <div style={{ height: "90px", background: "#ffffff" }} />
 
-        {/* ===== SMALL CLEAN FOOTER ===== */}
+        {/* ===== WHITE CLEAN FOOTER - Photo jaisa ===== */}
         <footer
           style={{
-            background: "#111827",
-            color: "#94a3b8",
+            background: "#ffffff",
+            color: "#334155",
             padding: "14px 12px 12px",
-            borderTop: "1px solid #1e293b",
+            borderTop: "1px solid #e2e8f0",
             fontFamily:
               "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
           }}
         >
           <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: "12px", fontWeight: 800, color: "#e2e8f0" }}>
+            <div style={{ fontSize: "12px", fontWeight: 800, color: "#0f172a" }}>
               THE NEXORA TOOLS
             </div>
-            <div style={{ marginTop: "3px", fontSize: "10px", color: "#94a3b8" }}>
-              Founded by <span style={{ color: "#e2e8f0" }}>Ayush Chauhan</span> • Dehradun, Uttarakhand, India
+            <div style={{ marginTop: "3px", fontSize: "10px", color: "#64748b" }}>
+              Founded by <span style={{ color: "#0f172a", fontWeight: 700 }}>Ayush Chauhan</span> • Dehradun, Uttarakhand, India
             </div>
 
-            {/* 5 LEGAL PAGES - Plain, no chamak */}
+            {/* 5 LEGAL PAGES - Black text, no colour */}
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "4px 12px", marginTop: "9px", fontSize: "10px", fontWeight: 600 }}>
-              <a href="/about" style={{ color: "#cbd5e1", textDecoration: "none" }}>About Us</a>
-              <span style={{ color: "#334155" }}>•</span>
-              <a href="/contact" style={{ color: "#cbd5e1", textDecoration: "none" }}>Contact Us</a>
-              <span style={{ color: "#334155" }}>•</span>
-              <a href="/privacy-policy" style={{ color: "#cbd5e1", textDecoration: "none" }}>Privacy Policy</a>
-              <span style={{ color: "#334155" }}>•</span>
-              <a href="/terms" style={{ color: "#cbd5e1", textDecoration: "none" }}>Terms & Conditions</a>
-              <span style={{ color: "#334155" }}>•</span>
-              <a href="/disclaimer" style={{ color: "#cbd5e1", textDecoration: "none" }}>Disclaimer</a>
+              <a href="/about" style={{ color: "#0f172a", textDecoration: "none" }}>About Us</a>
+              <span style={{ color: "#cbd5e1" }}>•</span>
+              <a href="/contact" style={{ color: "#0f172a", textDecoration: "none" }}>Contact Us</a>
+              <span style={{ color: "#cbd5e1" }}>•</span>
+              <a href="/privacy-policy" style={{ color: "#0f172a", textDecoration: "none" }}>Privacy Policy</a>
+              <span style={{ color: "#cbd5e1" }}>•</span>
+              <a href="/terms" style={{ color: "#0f172a", textDecoration: "none" }}>Terms & Conditions</a>
+              <span style={{ color: "#cbd5e1" }}>•</span>
+              <a href="/disclaimer" style={{ color: "#0f172a", textDecoration: "none" }}>Disclaimer</a>
             </div>
 
-            {/* GMAIL + SOCIAL - Chota */}
+            {/* GMAIL + SOCIAL - Black */}
             <div style={{ display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "6px 14px", marginTop: "9px", fontSize: "10px" }}>
-              <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#94a3b8", textDecoration: "none" }}>
+              <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#64748b", textDecoration: "none" }}>
                 ayushchauhan902704@gmail.com
               </a>
-              <a href="https://www.instagram.com/ius.chauhann" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <a href="https://www.instagram.com/ius.chauhann" target="_blank" rel="noopener noreferrer" style={{ color: "#0f172a", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 600 }}>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 @ius.chauhann
               </a>
-              <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" rel="noopener noreferrer" style={{ color: "#cbd5e1", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" rel="noopener noreferrer" style={{ color: "#0f172a", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 600 }}>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#0f172a"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 LinkedIn
               </a>
             </div>
 
-            <div style={{ marginTop: "9px", paddingTop: "8px", borderTop: "1px solid #1e293b", fontSize: "9px", color: "#64748b" }}>
+            <div style={{ marginTop: "9px", paddingTop: "8px", borderTop: "1px solid #e2e8f0", fontSize: "9px", color: "#94a3b8" }}>
               © 2026 THE NEXORA TOOLS • Last Updated: 29 November 2026
             </div>
           </div>
