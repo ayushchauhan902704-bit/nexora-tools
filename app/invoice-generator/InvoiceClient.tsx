@@ -1044,20 +1044,6 @@ export default function InvoiceClient() {
             </div>
           </div>
         </section>
-
-        <footer className="site-footer">
-          <div>
-            <b>NEXORA</b>
-            <span>Free, fast and simple online tools.</span>
-          </div>
-
-          <div className="footer-links">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-            <a href="/privacy-policy">Privacy</a>
-          </div>
-        </footer>
       </div>
 
       {/* PREVIEW MODAL */}
@@ -2568,77 +2554,60 @@ export default function InvoiceClient() {
           }
 
           .brand-name span {
-            display: block;
-            font-size: 9px;
-            margin-top: 1px;
+            display: none;
           }
 
           .brand-sub {
-            font-size: 8px;
+            display: none;
           }
 
           .reset-btn {
-            padding: 7px 9px;
-            font-size: 9px;
+            padding: 7px 10px;
           }
 
           .progress-wrap {
-            gap: 4px;
-            margin-bottom: 13px;
-            padding: 7px 8px;
+            padding: 7px;
+            gap: 5px;
+            border-radius: 12px;
           }
 
           .progress-step {
             min-width: 0;
             flex: 1;
-            gap: 4px;
+            justify-content: center;
           }
 
-          .progress-step > span {
-            width: 23px;
-            height: 23px;
-            font-size: 8px;
-          }
-
-          .progress-step div {
+          .progress-step > div {
             display: none;
           }
 
           .progress-line {
-            max-width: none;
+            max-width: 18px;
+          }
+
+          .main-grid {
+            gap: 12px;
           }
 
           .step-card {
-            padding: 17px 13px;
-            border-radius: 14px;
+            padding: 17px 15px;
           }
 
           .step-heading {
             margin-bottom: 18px;
           }
 
-          .heading-icon {
-            width: 35px;
-            height: 35px;
-            border-radius: 10px;
-          }
-
           .step-heading h2 {
-            font-size: 16px;
-          }
-
-          .step-heading p {
-            font-size: 9px;
+            font-size: 15px;
           }
 
           .two-col {
             grid-template-columns: 1fr;
-            gap: 0;
           }
 
           .currency-row {
-            align-items: stretch;
             flex-direction: column;
+            align-items: stretch;
           }
 
           .currency-row > div:first-child {
@@ -2650,48 +2619,64 @@ export default function InvoiceClient() {
           }
 
           .items-header {
-            grid-template-columns: minmax(0, 1fr) 48px 82px 27px;
-            gap: 4px;
-            padding: 8px 6px;
+            display: none;
           }
 
           .item-row {
-            grid-template-columns: minmax(0, 1fr) 48px 82px 27px;
-            gap: 4px;
-            padding: 7px 6px;
+            grid-template-columns: 1fr 52px;
+            grid-template-areas:
+              "name name"
+              "qty price"
+              "remove remove";
+            gap: 6px;
+            padding: 10px 8px;
           }
 
-          .item-row input {
-            font-size: 10px;
-            padding: 0 7px;
+          .item-row input:first-child {
+            grid-area: name;
+          }
+
+          .item-row input:nth-child(2) {
+            grid-area: qty;
           }
 
           .price-input {
-            width: 82px;
+            grid-area: price;
           }
 
           .remove-item {
-            width: 26px;
+            grid-area: remove;
+            width: 100%;
+            height: 26px;
+            font-size: 11px;
+            background: #fff5f5;
+            border-radius: 6px;
           }
 
-          .adjustments {
-            grid-template-columns: 1fr 1fr;
+          .remove-item::after {
+            content: " Remove item";
+            font-size: 8px;
+            font-weight: 800;
           }
 
           .button-row {
-            grid-template-columns: 80px 1fr;
+            grid-template-columns: 70px 1fr;
           }
 
-          .seo-content {
-            margin-top: 28px;
+          .adjustments {
+            grid-template-columns: 1fr;
           }
 
-          .seo-intro h2 {
-            font-size: 17px;
+          .summary-lines {
+            grid-template-columns: 1fr;
           }
 
-          .seo-intro p {
-            font-size: 9px;
+          .summary-card {
+            padding: 14px;
+          }
+
+          .total {
+            font-size: 22px;
           }
 
           .seo-grid {
@@ -2703,70 +2688,32 @@ export default function InvoiceClient() {
           }
 
           .related-tools {
-            margin-top: 25px;
-          }
-
-          .site-footer {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-
-          .footer-links {
-            flex-wrap: wrap;
-          }
-
-          .modal-overlay {
-            padding: 0;
-          }
-
-          .preview-modal {
-            width: 100%;
-            height: 100%;
-            max-height: 100vh;
-            border-radius: 0;
+            padding: 15px;
           }
 
           .invoice-paper {
-            width: calc(100% - 20px);
-            padding: 20px 14px;
+            width: calc(100% - 16px);
             margin: 10px auto;
+            padding: 20px 15px;
           }
 
           .paper-header {
-            gap: 12px;
-          }
-
-          .paper-header h2 {
-            font-size: 15px;
-          }
-
-          .invoice-title h1 {
-            font-size: 19px;
+            flex-direction: column;
+            gap: 15px;
           }
 
           .invoice-title {
-            min-width: 95px;
+            text-align: left;
+            min-width: 0;
           }
 
           .invoice-title div {
-            font-size: 6.5px;
-          }
-
-          .invoice-table {
-            font-size: 7px;
-          }
-
-          .invoice-table th {
-            font-size: 6px;
-          }
-
-          .invoice-table td {
-            padding: 8px 4px;
+            justify-content: flex-start;
           }
 
           .paper-bottom {
-            gap: 14px;
             flex-direction: column;
+            gap: 18px;
           }
 
           .paper-totals {
@@ -2774,56 +2721,40 @@ export default function InvoiceClient() {
           }
 
           .preview-actions {
-            padding: 9px 10px;
+            flex-direction: column-reverse;
           }
 
           .secondary-action,
           .print-action {
-            flex: 1;
-            padding: 0 8px;
+            width: 100%;
+          }
+
+          .preview-modal {
+            max-height: 96vh;
           }
         }
 
         @media print {
-          body {
-            background: white !important;
-          }
-
-          .invoice-page {
-            display: none !important;
-          }
-
+          .invoice-page,
+          .preview-toolbar,
+          .preview-actions,
           .modal-overlay {
-            position: static !important;
-            background: white !important;
-            padding: 0 !important;
+            display: none !important;
           }
 
           .preview-modal {
-            width: 100% !important;
-            max-height: none !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            background: white !important;
-          }
-
-          .preview-toolbar,
-          .preview-actions {
-            display: none !important;
+            max-height: none;
+            overflow: visible;
+            box-shadow: none;
+            border: none;
+            background: white;
           }
 
           .invoice-paper {
-            width: 100% !important;
-            margin: 0 !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
-            padding: 25px !important;
-          }
-
-          @page {
-            size: A4;
+            width: 100%;
             margin: 0;
+            padding: 0;
+            box-shadow: none;
           }
         }
       `}</style>
