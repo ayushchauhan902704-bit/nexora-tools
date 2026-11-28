@@ -256,10 +256,6 @@ export default function Page() {
       <div style={{ height: 20 }}></div>
 
       <div style={card}><h2 style={{ fontSize: 15, fontWeight: 900, color: "#111" }}>FAQ</h2><p style={{ fontSize: 12, color: "#475569", lineHeight: 1.6 }}><b>Q: Hello brother likha to Hindi me kya bolega?</b><br />A: Hindi chuno to Namaskar Bhai bolega - Bina dash ke, saaf.<br /><br /><b>Q: Voice download hogi?</b><br />A: Haan, Download Voice dabao - MP3 download hogi, Reels / YouTube me laga sakte ho.<br /><br /><b>Q: Free hai?</b><br />A: Haan, 100% free, unlimited.<br /><br /><b>Q: iPhone pe chalega?</b><br />A: Haan, pehle screen pe touch karo, fir Generate dabao.</p></div>
-
-      <div style={{ height: 20 }}></div>
-
-      <div style={{ maxWidth: 760, margin: "10px auto", width: "96%", background: "#fff", borderRadius: 16, padding: 14, border: "1px solid #e5e7eb" }}><div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14, fontSize: 12, lineHeight: 1.7, color: "#64748b" }}><div><div style={{ fontWeight: 900, fontSize: 16, color: "#111827" }}>NEX<span style={{ color: "#2563eb" }}>ORA</span> — Built by Ayush Chauhan</div><div style={{ marginTop: 6 }}>📧 ayushchauhan902704@gmail.com<br />📍 Dehradun, Uttarakhand, India</div></div><div><div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontWeight: 700 }}><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>© 2026 NEXORA Tools</div><div style={{ marginTop: 4 }}><a href="/" style={{ color: "#2563eb", fontWeight: 700 }}>← All Tools</a></div></div></div></div>
     </div>
   );
 }
