@@ -1253,11 +1253,6 @@ export default function SalaryCounterClient() {
             RESET CALCULATOR
           </button>
         </div>
-
-        <footer style={styles.footer}>
-          Free • No registration • Works in
-          your browser
-        </footer>
       </div>
     </main>
   );
