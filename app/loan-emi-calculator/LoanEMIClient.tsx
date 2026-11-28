@@ -2695,18 +2695,6 @@ export default function LoanEMIClient() {
             </a>
           </div>
         </section>
-
-        {/* FOOTER */}
-
-        <footer
-          style={styles.footer}
-        >
-          Free Loan & EMI Calculator
-          <br />
-          No registration required
-          <br />
-          thenexoratools
-        </footer>
       </div>
     </main>
   );
