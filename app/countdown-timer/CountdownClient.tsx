@@ -316,8 +316,6 @@ export default function CountdownClient() {
           <div className="faq-item"><h3>Can I use this for an exam or wedding?</h3><p>Yes. You can create a countdown for exams, weddings, holidays, vacations, launches and any other future event.</p></div>
           <div className="faq-item"><h3>Is this countdown timer free?</h3><p>Yes. The countdown timer is free to use and does not require an account or sign-up.</p></div>
         </section>
-
-        <footer className="countdown-footer"><div>Free • No Sign-up • Works on Mobile & Desktop</div><div className="footer-brand">THE NEXORA TOOLS</div></footer>
       </div>
 
       <style jsx>{`
