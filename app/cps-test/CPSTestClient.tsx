@@ -493,7 +493,6 @@ export default function CPSTestClient() {
             <a href="/discount-calculator">Discount Calculator</a>
           </div>
         </section>
-        <footer className="footer">© {new Date().getFullYear()} thenexoratools.com • Free Online Tools</footer>
       </div>
     </main>
   );
