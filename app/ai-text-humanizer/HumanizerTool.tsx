@@ -129,7 +129,6 @@ export default function HumanizerTool() {
           <a href="/passport-photo-maker" style={{ flex: 1, minWidth: 180, textAlign: "center", padding: 14, background: "#0f172a", color: "#fff", borderRadius: 10, textDecoration: "none", fontWeight: 700 }}>Try Next Tool → Passport Photo Maker</a>
           <a href="/" style={{ padding: 14, border: "1px solid #e2e8f0", borderRadius: 10, textDecoration: "none", color: "#0f172a", fontWeight: 700 }}>All Tools</a>
         </div>
-        <p style={{ textAlign: "center", color: "#94a3b8", fontSize: 13, marginTop: 24 }}>NEXORA - Free Tools. Simple Solutions. • <a href="/about">About</a> • <a href="/privacy-policy">Privacy Policy</a> • <a href="/contact">Contact</a></p>
       </div>
     </div>
   );
