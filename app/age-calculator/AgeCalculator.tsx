@@ -397,23 +397,6 @@ export default function AgeCalculator() {
           </div>
         </section>
       </main>
-      <footer style={styles.footer}>
-        <div style={styles.footerInner}>
-          <div>
-            <div style={styles.footerLogo}>NEX<span style={styles.pink}>ORA</span></div>
-            <p style={styles.footerText}>Free online tools designed to be simple, fast and useful.</p>
-            <p style={styles.footerText}>Built by Ayush Chauhan · India</p>
-          </div>
-          <div style={styles.footerLinks}>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-            <a href="/disclaimer">Disclaimer</a>
-          </div>
-        </div>
-        <div style={styles.copyright}>© 2026 NEXORA Tools. All rights reserved.</div>
-      </footer>
     </div>
   );
 }
@@ -536,10 +519,4 @@ const styles: Record<string, CSSProperties> = {
   relatedTitle: { margin: 0, fontSize: 16, fontWeight: 950 },
   links: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 },
   link: { textDecoration: "none", padding: "7px 9px", borderRadius: 999, background: "#fff", border: "1px solid #efdfe7", color: "#c63d70", fontSize: 8.5, fontWeight: 850 },
-  footer: { marginTop: 16, borderTop: "1px solid #eee9ee", background: "#fff", padding: "24px 0 14px" },
-  footerInner: { width: "min(calc(100% - 28px),980px)", margin: "auto", display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap" },
-  footerLogo: { fontSize: 17, fontWeight: 950, letterSpacing: "-.7px" },
-  footerText: { color: "#817a82", fontSize: 8.5, margin: "5px 0 0" },
-  footerLinks: { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" },
-  copyright: { width: "min(calc(100% - 28px),980px)", margin: "16px auto 0", paddingTop: 11, borderTop: "1px solid #f0ebf0", color: "#aaa3aa", fontSize: 8 },
 };
