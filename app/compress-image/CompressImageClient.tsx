@@ -500,19 +500,7 @@ export default function CompressImageClient() {
             </div>
           </section>
         </article>
-
-        <p className="updated">NEXORA • Free online tools • Last updated: November 27, 2026</p>
       </main>
-
-      <footer className="footer">
-        <strong>NEXORA</strong>
-        <div>
-          <a href="/about">About</a>
-          <a href="/privacy-policy">Privacy</a>
-          <a href="/contact">Contact</a>
-        </div>
-        <p>Free tools designed to be simple, fast, and useful.</p>
-      </footer>
 
       <style jsx>{`
         * { box-sizing: border-box; }
