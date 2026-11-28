@@ -190,7 +190,6 @@ export default function CoinFlipClient() {
             <div className="faq"><b>Does it work on mobile?</b><p>Yes, fully responsive on mobile, tablet and desktop.</p></div>
           </section>
           <section className="content"><h2>Explore More Tools</h2><div className="related"><a href="/spin-wheel">Spin Wheel</a><a href="/cps-test">CPS Test</a><a href="/reaction-time-test">Reaction Test</a><a href="/countdown-timer">Countdown Timer</a><a href="/random-number-generator">Random Number</a><a href="/age-calculator">Age Calculator</a></div></section>
-          <div className="footer">© {new Date().getFullYear()} thenexoratools.com • Free Coin Flip &amp; Dice Roller</div>
         </div>
       </main>
     );
