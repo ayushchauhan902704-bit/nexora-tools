@@ -1232,10 +1232,6 @@ window.onload = function () {
             Open Tool →
           </a>
         </section>
-
-        <div className="page-note">
-          NEXORA · Free online tools · Handwriting to Text
-        </div>
       </main>
 
       <style jsx>{`
