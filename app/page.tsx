@@ -160,14 +160,6 @@ export default function Home(){
         <p style={{fontSize:12.5, color:"#4b5563", marginTop:8}}>Hello, I am <b style={{color:"#111827"}}>Ayush Chauhan</b>, the founder of <b style={{color:"#111827"}}>THE NEXORA TOOLS</b>. I created this platform with one simple mission — to give everyone free, fast and private tools without watermark, sign-up or hidden charges.</p>
       </section>
 
-      <footer style={{borderTop:"1px solid #e5e7eb", padding:"22px 14px", marginTop:24}}>
-        <div style={{maxWidth:1100, margin:"0 auto", display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:18}}>
-          <div><b style={{fontSize:17}}>NEXORA.</b><p style={{color:"#4b5563", maxWidth:300, fontSize:12.5, lineHeight:1.6}}>Free tools trusted worldwide. Fast, Private, Browser-Based, No Watermark, HD. Founded by Ayush Chauhan.</p><a href="mailto:ayushchauhan902704@gmail.com" style={{color:"#2563eb", fontSize:12.5}}>ayushchauhan902704@gmail.com</a></div>
-          <div><h4 style={{fontSize:13, margin:"0 0 8px"}}>Popular Tools</h4><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/image-to-text" style={{color:"#4b5563", textDecoration:"none"}}>Image to Text OCR</a></p><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/video-compressor" style={{color:"#4b5563", textDecoration:"none"}}>Video Compressor</a></p><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/passport-size-photo-maker" style={{color:"#4b5563", textDecoration:"none"}}>Passport Photo</a></p></div>
-          <div><h4 style={{fontSize:13, margin:"0 0 8px"}}>Legal</h4><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/about" style={{color:"#4b5563", textDecoration:"none"}}>About Us</a></p><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/contact" style={{color:"#4b5563", textDecoration:"none"}}>Contact</a></p><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/privacy" style={{color:"#4b5563", textDecoration:"none"}}>Privacy Policy</a></p><p style={{fontSize:12.5, margin:"4px 0"}}><a href="/terms" style={{color:"#4b5563", textDecoration:"none"}}>Terms</a></p></div>
-        </div>
-        <p style={{textAlign:"center", color:"#6b7280", marginTop:18, fontSize:12}}>© 2026 THE NEXORA TOOLS • thenexoratools.com • Free Forever • Founded by Ayush Chauhan</p>
-      </footer>
     </div>
   );
 }
