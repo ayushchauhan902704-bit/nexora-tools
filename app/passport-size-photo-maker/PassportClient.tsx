@@ -1553,12 +1553,6 @@ export default function PassportClient() {
 
         </section>
 
-        <p className="updated">
-          NEXORA • Free & Private
-          <br />
-          Last Updated: 27 Nov 2026
-        </p>
-
       </main>
 
       <style jsx>{`
