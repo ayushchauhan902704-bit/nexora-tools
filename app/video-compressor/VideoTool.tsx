@@ -257,9 +257,7 @@ export default function VideoTool() {
           </section>
           <section className="related"><h2>Related Tools</h2><div className="related-grid"><a href="/compress-image">Image Compressor</a><a href="/passport-size-photo-maker">Passport Photo Maker</a><a href="/image-resizer">Image Resizer</a><a href="/background-remover">Background Remover</a></div></section>
         </article>
-        <p className="updated">NEXORA • Free online tools • Last updated: November 27, 2026</p>
       </main>
-      <footer className="footer"><strong>NEXORA</strong><div><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/contact">Contact</a></div><p>Free tools designed to be simple, fast, and useful.</p></footer>
       <style jsx>{`
         * { box-sizing: border-box; }
         .page { min-height: 100vh; background: #ffffff; color: #0f172a; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
