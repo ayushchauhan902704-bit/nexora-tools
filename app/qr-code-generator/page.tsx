@@ -281,7 +281,7 @@ export default function Page() {
 
           <div style={{ marginTop: 12 }}>
             {type === "link" && <><label style={{ fontSize: 12, fontWeight: 700 }}>Website / Instagram / YouTube Link</label><input style={input} value={link} onChange={e => setLink(e.target.value)} placeholder="https://instagram.com/tera-shop" /></>}
-            {type === "upi" && <><label style={{ fontSize: 12, fontWeight: 700 }}>UPI ID</label><input style={input} value={upi} onChange={e => setUpi(e.target.value)} placeholder="e.g. 9389641559@paytm" /><label style={{ fontSize: 12, fontWeight: 700, display: "block", marginTop: 10 }}>Shop / Tumhara Naam</label><input style={input} value={upiName} onChange={e => setUpiName(e.target.value)} placeholder="e.g. Ayush Kirana Store" /></>}
+            {type === "upi" && <><label style={{ fontSize: 12, fontWeight: 700 }}>UPI ID</label><input style={input} value={upi} onChange={e => setUpi(e.target.value)} placeholder="e.g. yourname@paytm" /><label style={{ fontSize: 12, fontWeight: 700, display: "block", marginTop: 10 }}>Shop / Tumhara Naam</label><input style={input} value={upiName} onChange={e => setUpiName(e.target.value)} placeholder="e.g. My Kirana Store" /></>}
             {type === "text" && <><label style={{ fontSize: 12, fontWeight: 700 }}>Koi bhi Text</label><textarea style={{ ...input, minHeight: 70 }} rows={3} value={text} onChange={e => setText(e.target.value)} placeholder="e.g. Shop address, Menu, Offer..." /></>}
             {type === "wifi" && <><label style={{ fontSize: 12, fontWeight: 700 }}>WiFi Name (SSID)</label><input style={input} value={wifiName} onChange={e => setWifiName(e.target.value)} placeholder="e.g. MyWiFi" /><label style={{ fontSize: 12, fontWeight: 700, display: "block", marginTop: 10 }}>WiFi Password</label><input style={input} value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="WiFi password" /></>}
 
@@ -340,13 +340,6 @@ export default function Page() {
           <ul style={{ fontSize: 12.5, color: "#4a4a5a", marginTop: 6, lineHeight: 1.7, paddingLeft: 18 }}><li>✅ Photo QR - 50MB tak, Auto Compress</li><li>✅ Video QR - 10-20 Sec Video</li><li>✅ Link, UPI, Text, WiFi - Sab Types</li><li>✅ 600x600 PNG HD - No Watermark</li><li>✅ Free Forever, No Signup</li></ul>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 40 }}>
-        <div style={{ width: "min(900px,calc(100% - 24px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 28 }}>
-          <div><b style={{ color: "#171725", fontSize: 18 }}>NEXORA — Built by Ayush Chauhan</b><div style={{ marginTop: 10, lineHeight: 1.9 }}>📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a><br />📍 Dehradun, Uttarakhand, India</div></div>
-          <div><div style={{ background: "#f6f7fb", border: "1px solid #e8e8ef", borderRadius: 12, padding: "12px 16px", textAlign: "right" }}><div style={{ fontWeight: 800, color: "#171725" }}>© 2026 NEXORA Tools - QR Generator</div><div>Made in India 🇮🇳 | No Watermark</div></div></div>
-        </div>
-      </footer>
     </div>
   );
 }
