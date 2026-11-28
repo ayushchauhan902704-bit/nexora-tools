@@ -826,10 +826,6 @@ export default function ReactionClient() {
               in milliseconds.
             </p>
           </section>
-
-          <div className="footer">
-            Free Reaction Time Test • No registration required
-          </div>
         </div>
       </main>
     );
@@ -2046,11 +2042,6 @@ export default function ReactionClient() {
             </a>
           </div>
         </section>
-
-        <footer className="footer">
-          Free Reaction Time Test • Fast • Simple •
-          Mobile Friendly
-        </footer>
       </div>
     </main>
   );
