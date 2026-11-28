@@ -34,7 +34,7 @@ const TEAM_COLORS = [
   "#EA580C",
 ];
 
-const SAMPLE = `Ayush
+const SAMPLE = `Aarav
 Rahul
 Priya
 Aman
@@ -282,7 +282,7 @@ export default function TeamClient() {
                 id="player-names"
                 value={namesText}
                 onChange={(event) => { setNamesText(event.target.value); setError(""); }}
-                placeholder={`Enter player names...\nAyush\nRahul\nPriya`}
+                placeholder={`Enter player names...\nAarav\nRahul\nPriya`}
                 spellCheck={false}
                 autoComplete="off"
                 aria-describedby="player-tip"
@@ -351,8 +351,8 @@ export default function TeamClient() {
               ))}
             </div>
             <div className="shuffle-list">
-              {displayedShuffleNames.slice(0, 12).map((name, index) => (
-                <div key={`${name}-${index}`} className="shuffle-player"><span>{index + 1}</span>{name}</div>
+              {displayedShuffleNames.slice(0, 12).map((name, i) => (
+                <div key={`${name}-${i}`} className="shuffle-player"><span>{i + 1}</span>{name}</div>
               ))}
             </div>
           </section>
@@ -473,8 +473,6 @@ export default function TeamClient() {
             </div>
           </section>
         )}
-
-        <footer><span>Free to use</span><span>•</span><span>Randomized teams</span><span>•</span><span>No sign-up</span><span>•</span><span>thenexoratools</span></footer>
       </div>
 
       <style jsx>{`
