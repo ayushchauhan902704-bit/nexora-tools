@@ -116,13 +116,6 @@ export default function Page() {
           <p style={p}><b>Q: How to convert km to miles?</b><br />A: Select Length, enter km, instant converts — 1 km = 0.621371 miles, works offline as you type.<br /><br /><b>Q: How to convert kg to lbs?</b><br />A: Select Weight, enter kg, instant converts — 1 kg = 2.20462 lbs, best for gym travel.<br /><br /><b>Q: How to convert C to F?</b><br />A: Select Temperature, enter C, instant converts — Formula F=C×9/5+32, 0°C=32°F.<br /><br /><b>Q: Is it free?</b><br />A: Yes, 100% free, instant, offline, accurate, for travel gym cooking.<br /><br />Try Also: <a href="/percentage-calculator" style={{ color: "#6c5ce7", fontWeight: 700 }}>Percentage Calculator</a> | <a href="/loan-emi-calculator" style={{ color: "#6c5ce7", fontWeight: 700 }}>Loan EMI Calculator</a> | <a href="/age-calculator" style={{ color: "#6c5ce7", fontWeight: 700 }}>Age Calculator</a> | <a href="/" style={{ color: "#6c5ce7", fontWeight: 700 }}>All Tools</a></p>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 40 }}>
-        <div style={{ width: "min(900px,calc(100% - 24px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 28 }}>
-          <div><b style={{ color: "#171725", fontSize: 18 }}>NEXORA — Built by Ayush Chauhan</b><div style={{ marginTop: 10, lineHeight: 1.9 }}>📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a><br />📍 Dehradun, Uttarakhand, India<br />🔗 <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" style={{ color: "#0a66c2", fontWeight: 700 }}>Connect on LinkedIn</a></div><div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12, fontWeight: 700 }}><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div>
-          <div><div style={{ background: "#f6f7fb", border: "1px solid #e8e8ef", borderRadius: 12, padding: "12px 16px", textAlign: "right" }}><div style={{ fontWeight: 800, color: "#171725" }}>© 2026 NEXORA Tools - Unit Converter</div><div>Made in India 🇮🇳 | Instant</div><div style={{ marginTop: 6 }}><a href="/" style={{ color: "#6c5ce7", fontWeight: 700 }}>← Back to All Tools</a></div></div></div>
-        </div>
-      </footer>
     </div>
   );
 }
