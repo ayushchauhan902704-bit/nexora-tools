@@ -90,28 +90,6 @@ export default function Page() {
           </div>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "30px 0", background: "white", color: "#747486", fontSize: 13, marginTop: 40 }}>
-        <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 24 }}>
-          <div>
-            <b style={{ color: "#171725", fontSize: 16 }}>NEXORA — Built by Ayush Chauhan</b><br />
-            <div style={{ marginTop: 10, lineHeight: 1.9 }}>
-              📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a><br />
-              📱 Phone: <a href="tel:+919389641559" style={{ color: "#6c5ce7", fontWeight: 700 }}>+91 9389641559</a><br />
-              📍 Dehradun, Uttarakhand, India<br />
-              🔗 <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" style={{ color: "#0a66c2", fontWeight: 700 }}>Connect on LinkedIn</a>
-            </div>
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 10 }}>
-              <a href="/about" style={{ textDecoration: "none" }}>About</a><a href="/contact" style={{ textDecoration: "none" }}>Contact</a><a href="/privacy" style={{ textDecoration: "none" }}>Privacy</a><a href="/terms" style={{ textDecoration: "none" }}>Terms</a><a href="/disclaimer" style={{ textDecoration: "none" }}>Disclaimer</a><a href="/sitemap.xml" style={{ textDecoration: "none" }}>Sitemap</a>
-            </div>
-          </div>
-          <div>
-            <div>© 2026 NEXORA Tools - BMI Calculator</div>
-            <div>Made in India 🇮🇳 | 89k+ Users | Trusted by Users</div>
-            <div style={{ marginTop: 8 }}><a href="/" style={{ color: "#6c5ce7", fontWeight: 700 }}>← Back to All Tools</a></div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
