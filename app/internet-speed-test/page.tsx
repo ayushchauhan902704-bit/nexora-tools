@@ -222,8 +222,6 @@ export default function Page() {
             <p>Keywords: internet speed test, speed test, wifi speed test, jio speed test, airtel speed test, vi speed test, bsnl speed test, download speed test, upload speed test, ping test, check internet speed, speed test online, fast speed test, broadband speed test, 5g speed test.</p>
           </div>
         </details>
-
-        <p style={{ textAlign: "center", color: "#8793ad", fontSize: 11, marginTop: 16, lineHeight: 1.7 }}>© NEXORA. Free online tools for everyone.<br/><a href="/" style={{ color: "#ff7a00" }}>Home</a> · <a href="/video-compressor" style={{ color: "#ff7a00" }}>Video Compressor</a> · <a href="/compress-image" style={{ color: "#ff7a00" }}>Photo Compressor</a></p>
       </div>
     </div>
   );
