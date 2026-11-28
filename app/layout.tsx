@@ -153,7 +153,7 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en">
+    <html lang="en" style={{ background: "#ffffff" }}>
       <head>
         <Script
           async
@@ -179,15 +179,15 @@ export default function RootLayout({
       <body
         style={{
           margin: 0,
-          background: "#080b14",
+          background: "#ffffff",
         }}
       >
         {children}
 
-        {/* 5-6 LINE GAP - Tool aur Footer ke beech - White */}
-        <div style={{ height: "90px", background: "#ffffff" }} />
+        {/* 1-2 LINE GAP - Bas itna hi space */}
+        <div style={{ height: "24px", background: "#ffffff" }} />
 
-        {/* ===== WHITE CLEAN FOOTER - Photo jaisa ===== */}
+        {/* ===== WHITE CLEAN FOOTER ===== */}
         <footer
           style={{
             background: "#ffffff",
@@ -206,7 +206,6 @@ export default function RootLayout({
               Founded by <span style={{ color: "#0f172a", fontWeight: 700 }}>Ayush Chauhan</span> • Dehradun, Uttarakhand, India
             </div>
 
-            {/* 5 LEGAL PAGES - Black text, no colour */}
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "4px 12px", marginTop: "9px", fontSize: "10px", fontWeight: 600 }}>
               <a href="/about" style={{ color: "#0f172a", textDecoration: "none" }}>About Us</a>
               <span style={{ color: "#cbd5e1" }}>•</span>
@@ -219,7 +218,6 @@ export default function RootLayout({
               <a href="/disclaimer" style={{ color: "#0f172a", textDecoration: "none" }}>Disclaimer</a>
             </div>
 
-            {/* GMAIL + SOCIAL - Black */}
             <div style={{ display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "6px 14px", marginTop: "9px", fontSize: "10px" }}>
               <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#64748b", textDecoration: "none" }}>
                 ayushchauhan902704@gmail.com
