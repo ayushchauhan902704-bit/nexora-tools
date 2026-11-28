@@ -1607,13 +1607,6 @@ export default function LoveCalculatorClient() {
             compatibility.
           </p>
         </section>
-
-        <div className="footer">
-          ©{" "}
-          {new Date().getFullYear()}{" "}
-          thenexoratools • Free
-          online tools
-        </div>
       </div>
     </main>
   );
