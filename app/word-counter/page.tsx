@@ -80,13 +80,6 @@ export default function Page() {
           <p style={p}><b>Q: How to count words?</b><br />A: Paste or type text, instant counts words characters sentences paras as you type, private browser.<br /><br /><b>Q: Is it free and private?</b><br />A: Yes, 100% free, private, offline, text never leaves phone, no signup, for essay Instagram Twitter.<br /><br /><b>Q: What is reading time?</b><br />A: Reading = Words/200 per min, Speaking = Words/130 per min, instant calc.<br /><br /><b>Q: Word count kaise kare?</b><br />A: Text paste karo, instant words characters count ho jayega, private.<br /><br />Try Also: <a href="/character-counter" style={{ color: "#6c5ce7", fontWeight: 700 }}>Character Counter</a> | <a href="/case-converter" style={{ color: "#6c5ce7", fontWeight: 700 }}>Case Converter</a> | <a href="/typing-speed-test" style={{ color: "#6c5ce7", fontWeight: 700 }}>Typing Speed Test</a> | <a href="/" style={{ color: "#6c5ce7", fontWeight: 700 }}>All Tools</a></p>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 40 }}>
-        <div style={{ width: "min(900px,calc(100% - 24px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 28 }}>
-          <div><b style={{ color: "#171725", fontSize: 18 }}>NEXORA — Built by Ayush Chauhan</b><div style={{ marginTop: 10, lineHeight: 1.9 }}>📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a><br />📍 Dehradun, Uttarakhand, India<br />🔗 <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" style={{ color: "#0a66c2", fontWeight: 700 }}>Connect on LinkedIn</a></div><div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12, fontWeight: 700 }}><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div>
-          <div><div style={{ background: "#f6f7fb", border: "1px solid #e8e8ef", borderRadius: 12, padding: "12px 16px", textAlign: "right" }}><div style={{ fontWeight: 800, color: "#171725" }}>© 2026 NEXORA Tools - Word Counter</div><div>Made in India 🇮🇳 | Private</div><div style={{ marginTop: 6 }}><a href="/" style={{ color: "#6c5ce7", fontWeight: 700 }}>← Back to All Tools</a></div></div></div>
-        </div>
-      </footer>
     </div>
   );
 }
