@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import Script from "next/script";
+import { FAVICONS, DEFAULT_FAVICON } from "./favicon-config";
 
 const SITE_URL = "https://thenexoratools.com";
 
@@ -36,7 +37,6 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
 
-  // --- SIRF YE NAYA ADDA HAI, BAAKI SAB SAME HAI ---
   manifest: "/manifest.webmanifest",
   themeColor: "#0a0a0f",
   icons: {
@@ -102,6 +102,56 @@ export default function RootLayout({
     ],
   };
 
+  const faviconMap = JSON.stringify(FAVICONS);
+  const defaultFavicon = JSON.stringify(DEFAULT_FAVICON);
+
+  const faviconScript = `
+    (() => {
+      const faviconMap = ${faviconMap};
+      const defaultFavicon = ${defaultFavicon};
+
+      function getFaviconPath() {
+        const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+        return faviconMap[path] || defaultFavicon;
+      }
+
+      function updateFavicon() {
+        const faviconPath = getFaviconPath();
+
+        let link = document.querySelector(
+          'link[data-nexora-dynamic-favicon]'
+        );
+
+        if (!link) {
+          link = document.createElement("link");
+          link.setAttribute("rel", "icon");
+          link.setAttribute("data-nexora-dynamic-favicon", "true");
+          document.head.appendChild(link);
+        }
+
+        link.setAttribute("type", "image/jpeg");
+        link.setAttribute("href", faviconPath);
+      }
+
+      updateFavicon();
+
+      const originalPushState = history.pushState;
+      const originalReplaceState = history.replaceState;
+
+      history.pushState = function () {
+        originalPushState.apply(this, arguments);
+        setTimeout(updateFavicon, 0);
+      };
+
+      history.replaceState = function () {
+        originalReplaceState.apply(this, arguments);
+        setTimeout(updateFavicon, 0);
+      };
+
+      window.addEventListener("popstate", updateFavicon);
+    })();
+  `;
+
   return (
     <html lang="en">
       <head>
@@ -118,6 +168,12 @@ export default function RootLayout({
             __html: JSON.stringify(schema),
           }}
         />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: faviconScript,
+          }}
+        />
       </head>
 
       <body
@@ -130,4 +186,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-};
+}
