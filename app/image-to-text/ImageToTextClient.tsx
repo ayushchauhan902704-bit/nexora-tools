@@ -155,8 +155,6 @@ export default function ImageToTextClient() {
             <div className="pro-box"><h2>FAQ - Image to Text</h2><p><b>Q1: Hinglish ka text kaise nikale?</b><br/>A: Language me English + Hinglish chuno.<br/><br/><b>Q2: Hindi ka text kaise nikale?</b><br/>A: Language me Hindi chuno.<br/><br/><b>Q3: Kya image server pe jati hai?</b><br/>A: Nahi, 100% private.</p></div>
           </div></section>
         </main>
-
-        <footer style={{borderTop:"1px solid #e8e8ef",background:"white",padding:"32px 0",color:"#747486",fontSize:"13px",lineHeight:1.8}}><div className="container" style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"25px"}}><div><div style={{fontWeight:900,fontSize:"18px",color:"#171725"}}>NEX<span style={{color:"#ff7a00"}}>ORA</span> — Built by Ayush Chauhan</div><div style={{marginTop:"10px",color:"#44445a"}}>📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{color:"#ff7a00",fontWeight:700}}>ayushchauhan902704@gmail.com</a><br/>📱 Phone: <a href="tel:+919389641559" style={{color:"#ff7a00",fontWeight:700}}>+91 9389641559</a><br/>📍 Dehradun, Uttarakhand, India</div></div><div><div style={{display:"flex",gap:"14px",flexWrap:"wrap",fontWeight:700,marginBottom:"8px"}}><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></div><div>© 2026 NEXORA Tools - Image to Text No.1</div><div>Made in India 🇮🇳 | 89K+ Users | No Watermark</div><div style={{marginTop:"6px"}}><a href="/" style={{color:"#ff7a00",fontWeight:700}}>← All Tools</a></div></div></div></footer>
       </div>
     </>
   );
