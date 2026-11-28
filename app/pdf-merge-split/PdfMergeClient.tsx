@@ -126,7 +126,7 @@ export default function PdfMergeClient() {
           <div style={{textAlign:"center",padding:"20px 0 8px"}}>
             <span className="badge" style={{whiteSpace:"normal",lineHeight:1.5,textAlign:"center"}}>📄 MERGE + SPLIT • NO WATERMARK HD • 88K+ USERS • PRIVATE • CLIENT-SIDE • WORLDWIDE NO.1</span>
             <h1 style={{fontSize:"26px",fontWeight:900,letterSpacing:"-.5px",marginTop:"10px"}}>PDF Merge & Split - Worldwide No.1</h1>
-            <p style={{fontSize:"13px",color:"#64748b",marginTop:"6px"}}>Combine Multiple PDFs to One + Split Pages — Free, Private, HD, No Watermark — 100% Browser-based — Last Update: Nov 2026 — Built by Ayush Chauhan</p>
+            <p style={{fontSize:"13px",color:"#64748b",marginTop:"6px"}}>Combine Multiple PDFs to One + Split Pages — Free, Private, HD, No Watermark — 100% Browser-based</p>
           </div>
 
           <div className="tool-wrap">
@@ -195,13 +195,6 @@ export default function PdfMergeClient() {
             <p style={{fontSize:"12.5px",color:"#444",lineHeight:1.8,marginTop:"10px"}}><b>Q: How to merge PDF files worldwide?</b><br/>A: Upload 2+ PDFs, click Merge All PDFs, download final merged PDF — Private browser-based - Client-side - No upload.<br/><br/><b>Q: How to split PDF worldwide?</b><br/>A: Upload single PDF in Split tab, select pages, download splitted pages - Before/After - HD Quality.<br/><br/><b>Q: Is it private and free worldwide?</b><br/>A: Yes, 100% private using pdf-lib, PDF never leaves phone, free forever no watermark - File server pe nahi jati - 100% Private - E-E-A-T trusted.<br/><br/><b>Q: Does it work on iPhone worldwide?</b><br/>A: Yes, iPhone compatible — long press download, Open in New Tab, Share, Save to Files - Mobile friendly.<br/><br/>Try Also: <a href="/jpg-to-pdf" style={{color:"#6366f1",fontWeight:700}}>JPG to PDF</a> | <a href="/pdf-to-word" style={{color:"#6366f1",fontWeight:700}}>PDF to Word</a> | <a href="/compress-pdf" style={{color:"#6366f1",fontWeight:700}}>Compress PDF</a> | <a href="/" style={{color:"#6366f1",fontWeight:700}}>All Tools</a></p>
           </div>
         </main>
-
-        <footer style={{borderTop:"1px solid #e8e8ef",background:"white",padding:"36px 0",marginTop:"24px",color:"#64748b",fontSize:"13px"}}>
-          <div className="container" style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"20px"}}>
-            <div><div style={{fontWeight:900,fontSize:"18px",color:"#111827"}}>NEX<span style={{color:"#6366f1"}}>ORA</span> — Built by Ayush Chauhan - Worldwide No.1</div><div style={{marginTop:"8px",lineHeight:1.9}}>📧 Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{color:"#6366f1",fontWeight:700}}>ayushchauhan902704@gmail.com</a><br/>📱 Phone: <a href="tel:+919389641559" style={{color:"#6366f1",fontWeight:700}}>+91 9389641559</a><br/>📍 Dehradun, Uttarakhand, India - Worldwide Service<br/>🔗 <a href="https://www.linkedin.com/in/ayush-chauhan-0b0960444" target="_blank" style={{color:"#0a66c2",fontWeight:700}}>Connect on LinkedIn</a> | Instagram: ius.chauhan</div></div>
-            <div><div style={{display:"flex",gap:"14px",flexWrap:"wrap",fontWeight:700,marginBottom:"8px"}}><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/sitemap.xml">Sitemap</a></div><div>© 2026 NEXORA Tools - PDF Merge & Split Worldwide No.1</div><div>Made in India 🇮🇳 | 88K+ Users | No Watermark | Last Update: Nov 2026</div><div style={{marginTop:"6px"}}><a href="/" style={{color:"#6366f1",fontWeight:700}}>← Back to All Tools</a></div></div>
-          </div>
-        </footer>
       </div>
     </>
   );
