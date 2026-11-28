@@ -1273,29 +1273,6 @@ export default function DiscountCalculator() {
             </a>
           </div>
         </section>
-
-        <footer className="footer">
-          <div>
-            <div className="footer-brand">
-              NEXORA — Free Online Tools
-            </div>
-
-            <div className="footer-text">
-              Simple, useful browser tools for everyday tasks.
-              <br />
-              Built by Ayush Chauhan · India
-            </div>
-          </div>
-
-          <div className="footer-links">
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-            <a href="/disclaimer">Disclaimer</a>
-            <a href="/sitemap.xml">Sitemap</a>
-          </div>
-        </footer>
       </main>
     </div>
   );
