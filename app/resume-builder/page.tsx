@@ -108,13 +108,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", background: "#fff", padding: "24px 12px", marginTop: 20, color: "#64748b", fontSize: 13, textAlign: "center" }}>
-        <div style={{ fontWeight: 900, fontSize: 18, color: "#111827" }}>NEX<span style={{ color: "#6366f1" }}>ORA</span> — Built by Ayush Chauhan</div>
-        <div style={{ marginTop: 8 }}>📧 ayushchauhan902704@gmail.com • 📍 Dehradun, India</div>
-        <div style={{ marginTop: 8, display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", fontWeight: 700 }}><a href="/about" style={{ color: "#111827" }}>About</a><a href="/contact" style={{ color: "#111827" }}>Contact</a><a href="/privacy" style={{ color: "#111827" }}>Privacy</a><a href="/terms" style={{ color: "#111827" }}>Terms</a></div>
-        <div style={{ marginTop: 8 }}>© 2026 NEXORA Tools - Resume Builder • Made in India 🇮🇳</div>
-      </footer>
     </div>
   );
 }
