@@ -179,13 +179,6 @@ export default function Page() {
           <div style={{ marginTop: 14, background: "#fef3c7", border: "1px solid #fde68a", borderRadius: 10, padding: 10, fontSize: 11, lineHeight: 1.6 }}><b>⚠️ Note:</b> Text wali PDF me text niklega, Photo wali (scanned) PDF me photo niklega. Dono ke liye yehi tool hai.</div>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 40 }}>
-        <div style={{ width: "min(900px,calc(100% - 24px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 28 }}>
-          <div><b style={{ color: "#171725", fontSize: 18 }}>NEXORA — Built by Ayush Chauhan</b><div style={{ marginTop: 10 }}>📧 ayushchauhan902704@gmail.com<br />📍 Dehradun, Uttarakhand, India</div></div>
-          <div><div style={{ background: "#f6f7fb", border: "1px solid #e8e8ef", borderRadius: 12, padding: "12px 16px", textAlign: "right" }}><div style={{ fontWeight: 800, color: "#171725" }}>© 2026 NEXORA Tools</div><div>Made in India 🇮🇳</div></div></div>
-        </div>
-      </footer>
     </div>
   );
 }
