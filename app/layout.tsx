@@ -51,8 +51,10 @@ export const metadata: Metadata = {
       "Free online tools for images, PDFs, calculators, text, video and everyday tasks. Simple, fast and easy to use.",
     images: [
       {
-        url: "/ayushchauhan.jpg",
-        alt: "Ayush Chauhan - Founder of THE NEXORA TOOLS",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "THE NEXORA TOOLS - Free Online Tools",
       },
     ],
   },
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
     title: "THE NEXORA TOOLS - Free Online Tools",
     description:
       "Free online tools for images, PDFs, calculators, text, video and everyday tasks. Simple, fast and easy to use.",
-    images: ["/ayushchauhan.jpg"],
+    images: ["/og-image.png"],
   },
 
   manifest: "/manifest.webmanifest",
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
 
   appleWebApp: {
     capable: true,
-    title: "Countdown Timer",
+    title: "THE NEXORA TOOLS",
     statusBarStyle: "black-translucent",
   },
 };
@@ -113,7 +115,7 @@ export default function RootLayout({
         name: "THE NEXORA TOOLS",
         alternateName: "THE NEXORA",
         url: SITE_URL,
-        logo: `${SITE_URL}/ayushchauhan.jpg`,
+        logo: `${SITE_URL}/og-image.jpg`,
         founder: {
           "@id": `${SITE_URL}/#ayush`,
         },
