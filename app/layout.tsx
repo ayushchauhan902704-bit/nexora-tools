@@ -26,6 +26,12 @@ export const metadata: Metadata = {
   creator: "Ayush Chauhan",
   publisher: "THE NEXORA TOOLS",
 
+  verification: {
+    other: {
+      "msvalidate.01": "474E2EE68AB6A8A3A10F9960CD2E396C",
+    },
+  },
+
   robots: {
     index: true,
     follow: true,
