@@ -905,9 +905,23 @@ export default function DpiChangerClient() {
 
       setProgress(90);
 
+      /*
+       * Convert the Uint8Array into a standalone ArrayBuffer.
+       * This avoids the strict TypeScript BlobPart error
+       * caused by Uint8Array<ArrayBufferLike>.
+       */
+      const resultBuffer =
+        new ArrayBuffer(
+          result.byteLength
+        );
+
+      new Uint8Array(
+        resultBuffer
+      ).set(result);
+
       const finalBlob =
         new Blob(
-          [result],
+          [resultBuffer],
           {
             type: mime,
           }
@@ -1572,7 +1586,7 @@ export default function DpiChangerClient() {
                       trackEvent(
                         "dpi_quick_select",
                         {
-                          dpi: value,
+                          dpi: value
                         }
                       );
                     }}
@@ -2272,7 +2286,7 @@ export default function DpiChangerClient() {
               borderRadius: 15,
               padding:
                 "18px 16px",
-                marginBottom: 14,
+              marginBottom: 14,
             }}
           >
             <h2
