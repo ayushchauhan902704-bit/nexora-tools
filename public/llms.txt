@@ -1,0 +1,70 @@
+# Nexora Tools
+
+> Nexora Tools is a free collection of fast, simple and privacy-friendly online tools. No sign-up required. All tools work directly in your browser, your files never leave your device.
+
+## Home
+
+- [Nexora Tools - Free Online Tools](https://thenexoratools.com/): Free online tools for everyday tasks - calculators, converters, PDF tools, image tools and fun tools
+- [All Tools](https://thenexoratools.com/tools): Browse all free tools on Nexora Tools
+
+## Calculators
+
+- [Age Calculator](https://thenexoratools.com/age-calculator): Calculate your exact age in years, months, days, hours and minutes
+- [BMI Calculator](https://thenexoratools.com/bmi-calculator): Calculate Body Mass Index and check if you are underweight, normal or overweight
+- [Loan EMI Calculator](https://thenexoratools.com/loan-emi-calculator): Calculate monthly loan EMI, total interest and total payment for home, car and personal loans
+- [Percentage Calculator](https://thenexoratools.com/percentage-calculator): Calculate percentage, percentage increase, decrease and percentage of a number easily
+- [Discount Calculator](https://thenexoratools.com/discount-calculator): Calculate discount price, savings and final price after discount
+- [Tip Calculator](https://thenexoratools.com/tip-calculator): Calculate tip amount and split bill between friends
+- [Date Difference Calculator](https://thenexoratools.com/date-difference-calculator): Find number of days, weeks and months between two dates
+- [Salary Counter](https://thenexoratools.com/salary-counter): See your salary growing live per second, minute, hour and day
+- [Love Calculator](https://thenexoratools.com/love-calculator): Fun love compatibility calculator based on names
+
+## AI Tools
+
+- [AI Text Humanizer](https://thenexoratools.com/ai-text-humanizer): Convert AI-generated text into natural human-like text
+- [Handwriting to Text](https://thenexoratools.com/handwriting-to-text): Convert handwritten notes and images to digital text
+- [Image to Text](https://thenexoratools.com/image-to-text): Extract text from images using OCR
+- [Text to Speech](https://thenexoratools.com/text-to-speech): Convert any text into natural sounding voice, free online
+
+## Image Tools
+
+- [Background Remover](https://thenexoratools.com/background-remover): Remove background from any image in one click, free and online
+- [Compress Image](https://thenexoratools.com/compress-image): Compress JPG, PNG and WebP images without losing quality
+- [Image DPI Changer](https://thenexoratools.com/image-dpi-changer): Change DPI of your image to 72, 150, 300 DPI for printing
+- [Passport Size Photo Maker](https://thenexoratools.com/passport-size-photo-maker): Create passport size photo from any photo in seconds
+
+## PDF Tools
+
+- [JPG to PDF](https://thenexoratools.com/jpg-to-pdf): Convert JPG images to PDF file
+- [PDF Merge Split](https://thenexoratools.com/pdf-merge-split): Merge multiple PDFs into one or split PDF into pages
+- [PDF to JPG](https://thenexoratools.com/pdf-to-jpg): Convert PDF pages to JPG images
+- [PDF to Word](https://thenexoratools.com/pdf-to-word): Convert PDF file to editable Word document
+- [Word to PDF](https://thenexoratools.com/word-to-pdf): Convert Word document to PDF file
+
+## Text & Writing Tools
+
+- [Word Counter](https://thenexoratools.com/word-counter): Count words, characters, sentences and reading time in your text
+- [Character Counter](https://thenexoratools.com/character-counter): Count characters, words and spaces with live counter
+- [Password Generator](https://thenexoratools.com/password-generator): Generate strong, secure and random passwords
+- [QR Code Generator](https://thenexoratools.com/qr-code-generator): Create QR code for links, text, WiFi and more
+- [Invoice Generator](https://thenexoratools.com/invoice-generator): Create professional invoice online and download as PDF
+- [Resume Builder](https://thenexoratools.com/resume-builder): Build professional ATS-friendly resume in minutes
+
+## Converters & Utilities
+
+- [Unit Converter](https://thenexoratools.com/unit-converter): Convert length, weight, temperature, speed and more units
+- [Internet Speed Test](https://thenexoratools.com/internet-speed-test): Check your download, upload and ping speed
+- [Video Compressor](https://thenexoratools.com/video-compressor): Compress video size online without losing much quality
+
+## Fun & Games Tools
+
+- [Coin Flip Dice](https://thenexoratools.com/coin-flip-dice): Flip a coin or roll a dice online for quick decisions
+- [Countdown Timer](https://thenexoratools.com/countdown-timer): Set countdown timer for exam, birthday, new year and events
+- [CPS Test](https://thenexoratools.com/cps-test): Check your clicks per second speed test
+- [Random Team Generator](https://thenexoratools.com/random-team-generator): Randomly divide players into teams for games
+- [Reaction Time Test](https://thenexoratools.com/reaction-time-test): Test how fast your reaction time is
+- [Spin Wheel](https://thenexoratools.com/spin-wheel): Spin the wheel to pick a random name or winner
+
+## Optional
+
+- [Sitemap](https://thenexoratools.com/sitemap.xml): Full sitemap for search engines with all pages
