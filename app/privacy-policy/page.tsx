@@ -1,4 +1,11 @@
-"use client";
+export const metadata = {
+  title: "Privacy Policy - NEXORA",
+  description: "Privacy Policy for NEXORA. Learn how we handle your information when you use our free online tools.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function Page() {
   const h2: any = { fontSize: 20, margin: "18px 0 8px" };
@@ -16,7 +23,6 @@ export default function Page() {
       <main>
         <div style={{ textAlign: "center", padding: "45px 0 15px", width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
           <h1 style={{ fontSize: 36, letterSpacing: -0.8 }}>Privacy <span style={{ color: "#6c5ce7" }}>Policy</span></h1>
-          <p style={{ color: "#676778" }}>Last updated: 10 October 2026</p>
         </div>
 
         <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
@@ -30,7 +36,7 @@ export default function Page() {
 
             <h2 style={h2}>3. Information We Collect</h2>
             <p style={p}>We only collect anonymous, non-personal data for improving the site:</p>
-            <ul style={ul}><li><b>Google Analytics:</b> We use Google Analytics (ID: G-61NV39S2VE) to see how many visitors come, which tools are popular, and which country they are from. This data is anonymous.</li><li><b>Contact Info:</b> If you email us at ayushchauhan902704@gmail.com, we will have your email address to reply to you. We never share it.</li></ul>
+            <ul style={ul}><li><b>Google Analytics:</b> We use Google Analytics (ID: G-61NV39S2VE) to see how many visitors come, which tools are popular, and which country they are from. This data is anonymous.</li><li><b>Contact Info:</b> If you contact us through our Contact Page, we will have your email address to reply to you. We never share it.</li></ul>
 
             <h2 style={h2}>4. Cookies</h2>
             <p style={p}>NEXORA uses minimal cookies:</p>
@@ -49,21 +55,13 @@ export default function Page() {
             <ul style={ul}><li>Use all tools without providing any personal data</li><li>Disable cookies from your browser</li><li>Ask us to delete any email you sent us</li></ul>
 
             <h2 style={h2}>8. Contact Us</h2>
-            <p style={p}>If you have any questions about this Privacy Policy, please contact us:</p>
-            <p style={p}><b>Email:</b> <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a><br /><b>Phone:</b> +91 9389641559<br /><b>Location:</b> Dehradun, Uttarakhand, India</p>
+            <p style={p}>If you have any questions about this Privacy Policy, please contact us through our <a href="/contact" style={{ color: "#6c5ce7", fontWeight: 700 }}>Contact Page</a>.</p>
 
             <h2 style={h2}>9. Changes to This Policy</h2>
-            <p style={p}>We may update this policy from time to time. The updated date will be shown at the top. Please check this page periodically.</p>
+            <p style={p}>We may update this policy from time to time. Please check this page periodically.</p>
           </div>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 30 }}>
-        <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 20 }}>
-          <div><b style={{ color: "#171725" }}>NEXORA</b><div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 10 }}><a href="/" style={{ textDecoration: "none", color: "inherit" }}>Home</a><a href="/about" style={{ textDecoration: "none", color: "inherit" }}>About</a><a href="/contact" style={{ textDecoration: "none", color: "inherit" }}>Contact</a><a href="/privacy" style={{ textDecoration: "none", color: "inherit" }}>Privacy</a><a href="/terms" style={{ textDecoration: "none", color: "inherit" }}>Terms</a><a href="/disclaimer" style={{ textDecoration: "none", color: "inherit" }}>Disclaimer</a><a href="/sitemap.xml" style={{ textDecoration: "none", color: "inherit" }}>Sitemap</a></div></div>
-          <div>© 2026 NEXORA – Built by Ayush Chauhan</div>
-        </div>
-      </footer>
     </div>
   );
 }
