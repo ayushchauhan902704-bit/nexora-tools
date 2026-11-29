@@ -17,11 +17,11 @@ export const FAVICONS: Record<string, string> = {
   "/cps-test": "/favicons/cps-test.jpg",
   "/reaction-time-test": "/favicons/reaction-time-test.jpg",
   "/spin-wheel": "/favicons/spin-wheel.jpg",
-  "/coin-flip-dice-roller": "/favicons/coin-flip-dice-roller.jpg",
-  "/countdown": "/favicons/countdown.jpg",
+  "/coin-flip-dice": "/favicons/coin-flip-dice.jpg",
+  "/countdown-timer": "/favicons/countdown.jpg",
   "/random-team-generator": "/favicons/random-team-generator.jpg",
   "/invoice-generator": "/favicons/invoice-generator.jpg",
-  "/salary-to-hourly": "/favicons/salary-to-hourly.jpg",
+  "/salary-counter": "/favicons/salary-counter.jpg",
   "/tip-calculator": "/favicons/tip-calculator.jpg",
 };
 
