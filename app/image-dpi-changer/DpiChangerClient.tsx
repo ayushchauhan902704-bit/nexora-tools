@@ -4,6 +4,11 @@ import { useRef, useState } from "react";
 
 const MAX_FILE_SIZE = 30 * 1024 * 1024;
 const MAX_PIXELS = 40000000;
+const MIN_DPI = 10;
+const MAX_DPI = 1200;
+const TOOL_URL = "https://thenexoratools.com/image-dpi-changer";
+const HEIC_SCRIPT =
+  "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js";
 
 function formatBytes(b: number) {
   if (b < 1024) return b + " bytes";
@@ -64,10 +69,15 @@ function readU32(
 
 function makePhys(dpi: number) {
   const ppm = Math.round(dpi / 0.0254);
+
   const c = new Uint8Array(21);
 
   writeU32(c, 0, 9);
-  c.set([112, 72, 89, 115], 4);
+
+  c.set(
+    [112, 72, 89, 115],
+    4
+  );
 
   writeU32(c, 8, ppm);
   writeU32(c, 12, ppm);
@@ -187,8 +197,13 @@ function updateJpeg(
     src.length + jfif.length
   );
 
-  res.set(src.subarray(0, 2), 0);
+  res.set(
+    src.subarray(0, 2),
+    0
+  );
+
   res.set(jfif, 2);
+
   res.set(
     src.subarray(2),
     2 + jfif.length
@@ -229,12 +244,18 @@ function updatePng(
   while (
     pos + 12 <= src.length
   ) {
-    const len = readU32(src, pos);
+    const len = readU32(
+      src,
+      pos
+    );
 
     if (
-      len > src.length - pos - 12
+      len >
+      src.length - pos - 12
     ) {
-      throw new Error("PNG file is damaged.");
+      throw new Error(
+        "PNG file is damaged."
+      );
     }
 
     const type =
@@ -256,7 +277,10 @@ function updatePng(
       }
 
       parts.push(
-        src.subarray(pos, end)
+        src.subarray(
+          pos,
+          end
+        )
       );
 
       foundH = true;
@@ -268,9 +292,14 @@ function updatePng(
 
         inserted = true;
       }
-    } else if (type !== "pHYs") {
+    } else if (
+      type !== "pHYs"
+    ) {
       parts.push(
-        src.subarray(pos, end)
+        src.subarray(
+          pos,
+          end
+        )
       );
     }
 
@@ -298,11 +327,12 @@ function updatePng(
     );
   }
 
-  const total = parts.reduce(
-    (sum, part) =>
-      sum + part.length,
-    0
-  );
+  const total =
+    parts.reduce(
+      (sum, part) =>
+        sum + part.length,
+      0
+    );
 
   const res = new Uint8Array(
     total
@@ -413,8 +443,7 @@ export default function DpiChangerClient() {
 
         script.src = src;
         script.async = true;
-        script.dataset.heic =
-          "true";
+        script.dataset.heic = "true";
 
         script.onload =
           () => resolve();
@@ -480,10 +509,77 @@ export default function DpiChangerClient() {
     }
   };
 
+  const normalizeDpi = (
+    value: string
+  ) => {
+    const parsed =
+      Number.parseInt(
+        value,
+        10
+      );
+
+    if (
+      !Number.isFinite(parsed)
+    ) {
+      return null;
+    }
+
+    return Math.min(
+      MAX_DPI,
+      Math.max(
+        MIN_DPI,
+        parsed
+      )
+    );
+  };
+
+  const handleDpiChange = (
+    value: string
+  ) => {
+    setCustomDpi(value);
+
+    if (value === "") {
+      return;
+    }
+
+    const normalized =
+      normalizeDpi(value);
+
+    if (
+      normalized !== null
+    ) {
+      setDpi(normalized);
+    }
+  };
+
+  const handleDpiBlur = () => {
+    const normalized =
+      normalizeDpi(customDpi);
+
+    if (
+      normalized === null
+    ) {
+      setCustomDpi(
+        String(dpi)
+      );
+      return;
+    }
+
+    setDpi(normalized);
+    setCustomDpi(
+      String(normalized)
+    );
+  };
+
   const onFile = async (
     f: File | undefined
   ) => {
-    if (!f || processing) return;
+    if (
+      !f ||
+      processing
+    ) {
+      return;
+    }
 
     clearPreview();
 
@@ -498,8 +594,8 @@ export default function DpiChangerClient() {
       "dpi_tool_started",
       {
         file_type:
-          f.type || "unknown",
-
+          f.type ||
+          "unknown",
         file_size_mb:
           Number(
             (
@@ -530,7 +626,8 @@ export default function DpiChangerClient() {
         getType(f);
 
       if (
-        type === "unsupported"
+        type ===
+        "unsupported"
       ) {
         throw new Error(
           "Only JPG, PNG, or HEIC files are supported."
@@ -540,7 +637,9 @@ export default function DpiChangerClient() {
       let working: Blob = f;
       let fmt = type;
 
-      if (type === "heic") {
+      if (
+        type === "heic"
+      ) {
         setStatus(
           "Converting the HEIC image to JPG..."
         );
@@ -548,7 +647,7 @@ export default function DpiChangerClient() {
         setProgress(30);
 
         await loadScript(
-          "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"
+          HEIC_SCRIPT
         );
 
         const converted =
@@ -590,7 +689,10 @@ export default function DpiChangerClient() {
         new Image();
 
       await new Promise<void>(
-        (resolve, reject) => {
+        (
+          resolve,
+          reject
+        ) => {
           img.onload =
             () => {
               URL.revokeObjectURL(
@@ -623,7 +725,10 @@ export default function DpiChangerClient() {
       const ih =
         img.naturalHeight;
 
-      if (!iw || !ih) {
+      if (
+        !iw ||
+        !ih
+      ) {
         throw new Error(
           "The image dimensions could not be detected."
         );
@@ -722,25 +827,32 @@ export default function DpiChangerClient() {
       );
 
       setIsSuccess(false);
-
       return;
     }
 
+    const normalized =
+      normalizeDpi(
+        customDpi
+      );
+
     if (
+      normalized === null ||
       !Number.isInteger(
-        dpi
-      ) ||
-      dpi < 10 ||
-      dpi > 1200
+        normalized
+      )
     ) {
       setStatus(
         "Please enter a whole number between 10 and 1200 DPI."
       );
 
       setIsSuccess(false);
-
       return;
     }
+
+    setDpi(normalized);
+    setCustomDpi(
+      String(normalized)
+    );
 
     setStatus("");
     setProcessing(true);
@@ -749,7 +861,7 @@ export default function DpiChangerClient() {
     trackEvent(
       "dpi_processing_started",
       {
-        dpi,
+        dpi: normalized,
         image_format:
           format,
       }
@@ -771,7 +883,7 @@ export default function DpiChangerClient() {
         result =
           updatePng(
             buffer,
-            dpi
+            normalized
           );
 
         mime =
@@ -782,7 +894,7 @@ export default function DpiChangerClient() {
         result =
           updateJpeg(
             buffer,
-            dpi
+            normalized
           );
 
         mime =
@@ -795,8 +907,10 @@ export default function DpiChangerClient() {
 
       const finalBlob =
         new Blob(
-          [result as any],
-          { type: mime }
+          [result],
+          {
+            type: mime,
+          }
         );
 
       const url =
@@ -819,7 +933,8 @@ export default function DpiChangerClient() {
           )
           .replace(
             /^-+|-+$/g,
-            "") ||
+            ""
+          ) ||
         "image";
 
       const anchor =
@@ -831,7 +946,7 @@ export default function DpiChangerClient() {
         url;
 
       anchor.download =
-        `${base}-${dpi}dpi.${ext}`;
+        `${base}-${normalized}dpi.${ext}`;
 
       anchor.style.display =
         "none";
@@ -841,6 +956,7 @@ export default function DpiChangerClient() {
       );
 
       anchor.click();
+
       anchor.remove();
 
       setTimeout(
@@ -854,7 +970,7 @@ export default function DpiChangerClient() {
       setProgress(100);
 
       setStatus(
-        `Done! Your ${dpi} DPI image is ready.`
+        `Done! Your ${normalized} DPI image is ready.`
       );
 
       setIsSuccess(true);
@@ -865,10 +981,10 @@ export default function DpiChangerClient() {
           event_category:
             "Image Tools",
           event_label:
-            `${dpi} DPI`,
+            `${normalized} DPI`,
           image_format:
             format,
-          dpi,
+          dpi: normalized,
         }
       );
     } catch (e: any) {
@@ -916,6 +1032,69 @@ export default function DpiChangerClient() {
     );
   };
 
+  const setQuickDpi = (
+    value: number
+  ) => {
+    setDpi(value);
+    setCustomDpi(
+      String(value)
+    );
+
+    trackEvent(
+      "dpi_quick_select",
+      {
+        dpi: value,
+      }
+    );
+  };
+
+  const shareTool = async () => {
+    const text =
+      `Change photo to 300 DPI / 600 DPI online free - ${TOOL_URL}`;
+
+    try {
+      if (
+        navigator.share
+      ) {
+        await navigator.share({
+          title:
+            "Change Photo DPI",
+          text,
+          url: TOOL_URL,
+        });
+      } else {
+        await navigator.clipboard.writeText(
+          TOOL_URL
+        );
+
+        setStatus(
+          "Link copied! Share it with friends."
+        );
+
+        setIsSuccess(true);
+      }
+    } catch {
+      try {
+        await navigator.clipboard.writeText(
+          TOOL_URL
+        );
+
+        setStatus(
+          "Link copied!"
+        );
+
+        setIsSuccess(true);
+      } catch {}
+    }
+
+    trackEvent(
+      "dpi_share_clicked"
+    );
+  };
+
+  const whatsappText =
+    `Change photo to 300 DPI / 600 DPI free - ${TOOL_URL}`;
+
   return (
     <div
       style={{
@@ -939,12 +1118,12 @@ export default function DpiChangerClient() {
         }}
       >
         {/* HERO */}
+
         <div
           style={{
             textAlign:
               "center",
-            marginBottom:
-              20,
+            marginBottom: 20,
           }}
         >
           <span
@@ -964,10 +1143,8 @@ export default function DpiChangerClient() {
                 "6px 10px",
               borderRadius:
                 999,
-              fontSize:
-                10,
-              fontWeight:
-                800,
+              fontSize: 10,
+              fontWeight: 800,
               letterSpacing:
                 "0.2px",
             }}
@@ -1004,42 +1181,39 @@ export default function DpiChangerClient() {
             style={{
               color:
                 "#64748b",
-              fontSize:
-                13,
-              margin:
-                0,
+              fontSize: 13,
+              margin: 0,
               lineHeight:
                 1.55,
             }}
           >
-            Change JPG, PNG or HEIC image DPI
-            from 10 to 1200.
+            Change JPG, PNG or HEIC image DPI from 10 to 1200.
             <br />
             Quick browser-based DPI metadata editing.
           </p>
         </div>
 
         {/* TOOL CARD */}
+
         <div
+          aria-busy={
+            processing
+          }
           style={{
             background:
               "#fff",
             border:
               "1.5px solid #e2e8f0",
-            borderRadius:
-              18,
-            padding:
-              15,
+            borderRadius: 18,
+            padding: 15,
             boxShadow:
               "0 8px 30px rgba(0,0,0,0.05)",
           }}
         >
           <p
             style={{
-              fontWeight:
-                700,
-              fontSize:
-                13,
+              fontWeight: 700,
+              fontSize: 13,
               margin:
                 "0 0 8px",
               textAlign:
@@ -1061,29 +1235,39 @@ export default function DpiChangerClient() {
             hidden
           />
 
-          {/* UPLOAD */}
           <div
             onClick={() =>
+              !processing &&
               inputRef.current?.click()
             }
             role="button"
-            tabIndex={0}
-            aria-label="Upload image"
+            tabIndex={
+              processing
+                ? -1
+                : 0
+            }
+            aria-label="Upload JPG, PNG, or HEIC image"
+            aria-disabled={
+              processing
+            }
             onKeyDown={(e) => {
               if (
-                e.key ===
-                  "Enter" ||
-                e.key ===
-                  " "
+                !processing &&
+                (
+                  e.key ===
+                    "Enter" ||
+                  e.key ===
+                    " "
+                )
               ) {
+                e.preventDefault();
                 inputRef.current?.click();
               }
             }}
             style={{
               border:
                 "1.5px dashed #cbd5e1",
-              borderRadius:
-                13,
+              borderRadius: 13,
               padding:
                 preview
                   ? 8
@@ -1091,24 +1275,30 @@ export default function DpiChangerClient() {
               textAlign:
                 "center",
               cursor:
-                "pointer",
+                processing
+                  ? "not-allowed"
+                  : "pointer",
               background:
                 "#fff",
               outline:
                 "none",
+              opacity:
+                processing
+                  ? 0.7
+                  : 1,
             }}
           >
             {preview ? (
               <img
                 src={preview}
-                alt="Uploaded image preview"
+                alt="Uploaded image preview for DPI editing"
+                decoding="async"
                 style={{
                   maxWidth:
                     "100%",
                   maxHeight:
                     140,
-                  borderRadius:
-                    9,
+                  borderRadius: 9,
                   objectFit:
                     "contain",
                 }}
@@ -1117,8 +1307,7 @@ export default function DpiChangerClient() {
               <>
                 <div
                   style={{
-                    fontSize:
-                      25,
+                    fontSize: 25,
                   }}
                 >
                   📏
@@ -1126,12 +1315,10 @@ export default function DpiChangerClient() {
 
                 <p
                   style={{
-                    fontWeight:
-                      700,
+                    fontWeight: 700,
                     margin:
                       "5px 0 2px",
-                    fontSize:
-                      14,
+                    fontSize: 14,
                   }}
                 >
                   Tap to Upload Photo
@@ -1139,12 +1326,10 @@ export default function DpiChangerClient() {
 
                 <p
                   style={{
-                    fontSize:
-                      11,
+                    fontSize: 11,
                     color:
                       "#94a3b8",
-                    margin:
-                      0,
+                    margin: 0,
                   }}
                 >
                   JPG, PNG, HEIC • Max 30 MB
@@ -1156,8 +1341,7 @@ export default function DpiChangerClient() {
           {file && (
             <p
               style={{
-                fontSize:
-                  11,
+                fontSize: 11,
                 color:
                   "#64748b",
                 textAlign:
@@ -1172,15 +1356,13 @@ export default function DpiChangerClient() {
             </p>
           )}
 
-          {/* BEFORE / AFTER */}
           {ready && (
             <div
               style={{
                 display:
                   "flex",
                 gap: 8,
-                marginTop:
-                  11,
+                marginTop: 11,
               }}
             >
               <div
@@ -1190,19 +1372,19 @@ export default function DpiChangerClient() {
                     "#f8fafc",
                   border:
                     "1px solid #e2e8f0",
-                  borderRadius:
-                    10,
+                  borderRadius: 10,
                   padding:
                     "9px 6px",
                   textAlign:
                     "center",
-                  fontSize:
-                    11,
+                  fontSize: 11,
                   lineHeight:
                     1.5,
                 }}
               >
-                <b>Before</b>
+                <b>
+                  Before
+                </b>
                 <br />
                 {w} × {h}
                 <br />
@@ -1216,19 +1398,19 @@ export default function DpiChangerClient() {
                     "#ecfdf5",
                   border:
                     "1px solid #a7f3d0",
-                  borderRadius:
-                    10,
+                  borderRadius: 10,
                   padding:
                     "9px 6px",
                   textAlign:
                     "center",
-                  fontSize:
-                    11,
+                  fontSize: 11,
                   lineHeight:
                     1.5,
                 }}
               >
-                <b>After</b>
+                <b>
+                  After
+                </b>
                 <br />
                 {w} × {h}
                 <br />
@@ -1238,18 +1420,17 @@ export default function DpiChangerClient() {
           )}
 
           {/* DPI INPUT */}
+
           <div
             style={{
               background:
                 "#f8fafc",
               border:
                 "1px solid #eef2f7",
-              borderRadius:
-                11,
+              borderRadius: 11,
               padding:
                 "9px 10px",
-              marginTop:
-                11,
+              marginTop: 11,
             }}
           >
             <div
@@ -1285,41 +1466,27 @@ export default function DpiChangerClient() {
               <input
                 id="dpi-input"
                 type="number"
-                min={10}
-                max={1200}
+                min={
+                  MIN_DPI
+                }
+                max={
+                  MAX_DPI
+                }
+                step="1"
+                inputMode="numeric"
                 value={
                   customDpi
                 }
-                onChange={(e) => {
-                  const value =
-                    e.target.value;
-
-                  setCustomDpi(
-                    value
-                  );
-
-                  const parsed =
-                    parseInt(
-                      value
-                    );
-
-                  if (
-                    !isNaN(
-                      parsed
-                    )
-                  ) {
-                    setDpi(
-                      Math.min(
-                        1200,
-                        Math.max(
-                          10,
-                          parsed
-                        )
-                      )
-                    );
-                  }
-                }}
+                onChange={(e) =>
+                  handleDpiChange(
+                    e.target.value
+                  )
+                }
+                onBlur={
+                  handleDpiBlur
+                }
                 placeholder="Enter DPI: 10-1200"
+                aria-describedby="dpi-help"
                 style={{
                   flex: 1,
                   minWidth: 0,
@@ -1327,12 +1494,9 @@ export default function DpiChangerClient() {
                     "10px 11px",
                   border:
                     "1.5px solid #2563eb",
-                  borderRadius:
-                    9,
-                  fontSize:
-                    13,
-                  fontWeight:
-                    600,
+                  borderRadius: 9,
+                  fontSize: 13,
+                  fontWeight: 600,
                   outline:
                     "none",
                   background:
@@ -1344,28 +1508,36 @@ export default function DpiChangerClient() {
 
               <span
                 style={{
-                  fontWeight:
-                    800,
-                  fontSize:
-                    13,
+                  fontWeight: 800,
+                  fontSize: 13,
                 }}
               >
                 DPI
               </span>
             </div>
 
-            {/* PRESETS */}
+            <p
+              id="dpi-help"
+              style={{
+                margin:
+                  "6px 0 0",
+                fontSize: 10,
+                color:
+                  "#64748b",
+              }}
+            >
+              Enter a whole number from 10 to 1200.
+            </p>
+
             <div
               style={{
                 display:
                   "flex",
                 gap: 5,
-                marginTop:
-                  8,
+                marginTop: 8,
                 overflowX:
                   "auto",
-                paddingBottom:
-                  2,
+                paddingBottom: 2,
                 whiteSpace:
                   "nowrap",
                 scrollbarWidth:
@@ -1397,6 +1569,12 @@ export default function DpiChangerClient() {
                           value
                         )
                       );
+                      trackEvent(
+                        "dpi_quick_select",
+                        {
+                          dpi: value,
+                        }
+                      );
                     }}
                     style={{
                       padding:
@@ -1416,12 +1594,10 @@ export default function DpiChangerClient() {
                         value
                           ? "#ea580c"
                           : "#0f172a",
-                      fontWeight:
-                        700,
+                      fontWeight: 700,
                       cursor:
                         "pointer",
-                      fontSize:
-                        11,
+                      fontSize: 11,
                       borderRadius:
                         999,
                       flexShrink:
@@ -1435,21 +1611,17 @@ export default function DpiChangerClient() {
             </div>
           </div>
 
-          {/* ACCURACY NOTE */}
           <div
             style={{
-              marginTop:
-                10,
+              marginTop: 10,
               padding:
                 "9px 10px",
               background:
                 "#fff7ed",
               border:
                 "1px solid #fed7aa",
-              borderRadius:
-                9,
-              fontSize:
-                11,
+              borderRadius: 9,
+              fontSize: 11,
               color:
                 "#57534e",
               lineHeight:
@@ -1464,18 +1636,16 @@ export default function DpiChangerClient() {
             >
               Note:
             </b>{" "}
-            DPI changes print-density metadata.
-            It does not add pixels or create new image detail.
+            DPI changes print-density metadata. It does not add pixels or create new image detail.
           </div>
 
-          {/* PROGRESS */}
           {progress > 0 && (
             <div
               style={{
-                marginTop:
-                  12,
+                marginTop: 12,
               }}
               aria-live="polite"
+              aria-label={`Processing progress ${progress}%`}
             >
               <div
                 style={{
@@ -1503,8 +1673,7 @@ export default function DpiChangerClient() {
 
               <p
                 style={{
-                  fontSize:
-                    10,
+                  fontSize: 10,
                   textAlign:
                     "center",
                   margin:
@@ -1518,7 +1687,6 @@ export default function DpiChangerClient() {
             </div>
           )}
 
-          {/* STATUS */}
           {status && (
             <p
               role="status"
@@ -1533,16 +1701,13 @@ export default function DpiChangerClient() {
                     : "#dc2626",
                 padding:
                   "9px 10px",
-                borderRadius:
-                  9,
-                fontSize:
-                  12,
+                borderRadius: 9,
+                fontSize: 12,
                 margin:
                   "11px 0 0",
                 textAlign:
                   "center",
-                fontWeight:
-                  600,
+                fontWeight: 600,
                 lineHeight:
                   1.45,
               }}
@@ -1552,13 +1717,13 @@ export default function DpiChangerClient() {
           )}
 
           {/* ACTIONS */}
+
           <div
             style={{
               display:
                 "flex",
               gap: 8,
-              marginTop:
-                14,
+              marginTop: 14,
             }}
           >
             <button
@@ -1570,22 +1735,23 @@ export default function DpiChangerClient() {
                 !ready ||
                 processing
               }
+              aria-label={
+                ready
+                  ? `Download ${dpi} DPI image`
+                  : "Upload an image before downloading"
+              }
               style={{
                 flex: 1,
-                padding:
-                  13,
+                padding: 13,
                 background:
                   "#f97316",
                 color:
                   "#fff",
                 border:
                   "none",
-                borderRadius:
-                  10,
-                fontSize:
-                  14,
-                fontWeight:
-                  800,
+                borderRadius: 10,
+                fontSize: 14,
+                fontWeight: 800,
                 cursor:
                   !ready ||
                   processing
@@ -1608,6 +1774,7 @@ export default function DpiChangerClient() {
               onClick={
                 clearAll
               }
+              aria-label="Clear uploaded image"
               style={{
                 padding:
                   "13px 17px",
@@ -1615,88 +1782,133 @@ export default function DpiChangerClient() {
                   "#f8fafc",
                 border:
                   "1px solid #e2e8f0",
-                borderRadius:
-                  10,
+                borderRadius: 10,
                 cursor:
                   "pointer",
-                fontWeight:
-                  700,
-                fontSize:
-                  13,
+                fontWeight: 700,
+                fontSize: 13,
               }}
             >
               Clear
             </button>
           </div>
 
-          {/* PRIVACY */}
+          {/* SHARE */}
+
+          <div
+            style={{
+              display:
+                "flex",
+              gap: 8,
+              marginTop: 8,
+            }}
+          >
+            <button
+              type="button"
+              onClick={
+                shareTool
+              }
+              aria-label="Share Image DPI Changer"
+              style={{
+                flex: 1,
+                padding: 11,
+                background:
+                  "#0f172a",
+                color:
+                  "#fff",
+                border:
+                  "none",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 800,
+                cursor:
+                  "pointer",
+              }}
+            >
+              🔗 Share This Tool
+            </button>
+
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                whatsappText
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share Image DPI Changer on WhatsApp"
+              style={{
+                flex: 1,
+                padding: 11,
+                background:
+                  "#dcfce7",
+                color:
+                  "#166534",
+                border:
+                  "1px solid #bbf7d0",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 800,
+                textAlign:
+                  "center",
+                textDecoration:
+                  "none",
+              }}
+            >
+              WhatsApp ↗
+            </a>
+          </div>
+
           <p
             style={{
               textAlign:
                 "center",
-              fontSize:
-                10,
+              fontSize: 10,
               color:
                 "#94a3b8",
               margin:
                 "8px 0 0",
-              fontWeight:
-                600,
+              fontWeight: 600,
               lineHeight:
                 1.5,
             }}
           >
-            🔒 Your image is processed in your browser.
-            It is not uploaded to NEXORA for DPI processing.
+            🔒 Your image is processed in your browser. It is not uploaded to NEXORA for DPI processing.
           </p>
         </div>
 
-        {/* LARGE GAP BEFORE SEO CONTENT */}
-        <div
-          style={{
-            height:
-              "clamp(140px, 22vw, 230px)",
-          }}
-        />
+        {/* SEO CONTENT */}
 
-        {/* SEO / INFORMATION CONTENT */}
         <section
-          aria-label="DPI Changer information"
+          aria-label="Image DPI Changer information"
           style={{
-            fontSize:
-              13,
-            lineHeight:
-              1.7,
+            fontSize: 13,
+            lineHeight: 1.7,
             color:
               "#475569",
+            marginTop: 34,
           }}
         >
-          {/* WHAT IS DPI */}
           <div
             style={{
               background:
                 "#f8fafc",
               border:
                 "1px solid #e2e8f0",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
-              marginBottom:
-                14,
+              marginBottom: 14,
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
                   "0 0 8px",
               }}
             >
-              What Is a DPI Changer?
+              Image DPI Changer Online
             </h2>
 
             <p
@@ -1705,13 +1917,16 @@ export default function DpiChangerClient() {
                   "0 0 10px",
               }}
             >
-              A DPI changer updates the
-              print-resolution metadata stored
-              in an image. It can be useful when
-              a printing service, document
-              workflow, application, or form asks
-              for a specific DPI value such as
-              72, 150, 300, or 600 DPI.
+              Use this free image DPI changer to change the DPI of a photo or image from 10 to 1200 DPI. It is useful for print workflows, document requirements, photo preparation, and other situations where a specific print-density value is required.
+            </p>
+
+            <p
+              style={{
+                margin:
+                  "0 0 10px",
+              }}
+            >
+              The tool supports JPG, PNG, and HEIC images. Enter a custom DPI value or choose a common preset such as 72, 150, 200, 300, 350, 600, or 1200 DPI.
             </p>
 
             <p
@@ -1719,41 +1934,123 @@ export default function DpiChangerClient() {
                 margin: 0,
               }}
             >
-              NEXORA supports custom values
-              from <b>10 to 1200 DPI</b> for
-              supported JPG, PNG, and HEIC images.
-              The DPI operation is performed in
-              the browser without requiring an
-              account or software installation.
+              DPI metadata is changed directly in your browser. No account is required, and the downloaded image does not receive an intentional NEXORA watermark.
             </p>
           </div>
 
-          {/* HOW TO */}
           <div
             style={{
               background:
                 "#fff",
               border:
                 "1px solid #eef2f7",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
-              marginBottom:
-                14,
+              marginBottom: 14,
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
                   "0 0 8px",
               }}
             >
-              How to Change Image DPI
+              Change Photo DPI for Printing
+            </h2>
+
+            <p
+              style={{
+                margin:
+                  "0 0 10px",
+              }}
+            >
+              If a printing service or document workflow asks for a particular DPI value, you can use this tool to update the stored DPI metadata of a supported image. Common requests include 300 DPI and 600 DPI.
+            </p>
+
+            <ul
+              style={{
+                margin:
+                  "0 0 0 18px",
+                padding: 0,
+              }}
+            >
+              <li>Change a photo to 300 DPI.</li>
+              <li>Change an image to 600 DPI.</li>
+              <li>Set an image to 1200 DPI.</li>
+              <li>Change JPG DPI for printing.</li>
+              <li>Change PNG DPI metadata.</li>
+              <li>Convert a HEIC photo to JPG and set its DPI.</li>
+            </ul>
+          </div>
+
+          <div
+            style={{
+              background:
+                "#fff",
+              border:
+                "1px solid #eef2f7",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              What Is DPI?
+            </h2>
+
+            <p
+              style={{
+                margin:
+                  "0 0 10px",
+              }}
+            >
+              DPI means <b>dots per inch</b>. It is commonly associated with print density and can be stored as metadata inside an image file. A printing workflow may ask for an image to have a particular DPI value, such as 300 DPI or 600 DPI.
+            </p>
+
+            <p
+              style={{
+                margin: 0,
+              }}
+            >
+              DPI is different from pixel dimensions. Changing DPI metadata does not automatically add pixels or create new image detail. Print results depend on both the image's pixel dimensions and the physical size at which it is printed.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background:
+                "#f8fafc",
+              border:
+                "1px solid #e2e8f0",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              How to Change Image DPI Online
             </h2>
 
             <ol
@@ -1763,53 +2060,153 @@ export default function DpiChangerClient() {
                 padding: 0,
               }}
             >
-              <li>
-                Upload a JPG, PNG, or HEIC image.
-              </li>
-
-              <li>
-                Enter the DPI value you need,
-                from 10 to 1200.
-              </li>
-
-              <li>
-                Choose a preset such as 300 DPI
-                or enter a custom value.
-              </li>
-
-              <li>
-                Click Download to save the
-                updated image.
-              </li>
+              <li>Upload your JPG, PNG, or HEIC image.</li>
+              <li>Enter the DPI value you need from 10 to 1200.</li>
+              <li>Select a preset such as 300 DPI or 600 DPI, or enter a custom value.</li>
+              <li>Click the Download button.</li>
+              <li>Save the updated image to your device.</li>
             </ol>
+
+            <p
+              style={{
+                margin:
+                  "10px 0 0",
+              }}
+            >
+              When only DPI metadata is changed, the image's pixel width and height remain unchanged.
+            </p>
           </div>
 
-          {/* FEATURES */}
           <div
             style={{
               background:
                 "#fff",
               border:
                 "1px solid #eef2f7",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
-              marginBottom:
-                14,
+              marginBottom: 14,
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
                   "0 0 8px",
               }}
             >
-              DPI Changer Features
+              How to Change a Photo to 300 DPI
+            </h2>
+
+            <p
+              style={{
+                margin: 0,
+              }}
+            >
+              Upload your photo, enter <b>300</b> in the DPI field, or select the 300 DPI preset. Then download the result. The tool updates the stored DPI metadata while keeping the original pixel dimensions unchanged.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background:
+                "#fff",
+              border:
+                "1px solid #eef2f7",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              How to Change an Image to 600 DPI
+            </h2>
+
+            <p
+              style={{
+                margin: 0,
+              }}
+            >
+              Upload your image and select the 600 DPI preset, or enter 600 manually. Download the updated image when processing is complete. The tool changes DPI metadata rather than increasing the number of pixels.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background:
+                "#fff",
+              border:
+                "1px solid #eef2f7",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              JPG, PNG and HEIC DPI Support
+            </h2>
+
+            <p
+              style={{
+                margin:
+                  "0 0 10px",
+              }}
+            >
+              The image DPI changer supports common photo formats including JPG, PNG, HEIC, and HEIF. JPG files can store JFIF density information, while PNG files can store physical pixel density metadata.
+            </p>
+
+            <p
+              style={{
+                margin: 0,
+              }}
+            >
+              HEIC and HEIF images are converted to JPG in the browser before the DPI metadata is processed. The resulting download is therefore a JPG file.
+            </p>
+          </div>
+
+          <div
+            style={{
+              background:
+                "#fff",
+              border:
+                "1px solid #eef2f7",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              Image DPI Changer Features
             </h2>
 
             <ul
@@ -1819,49 +2216,42 @@ export default function DpiChangerClient() {
                 padding: 0,
               }}
             >
-              <li>10–1200 DPI range.</li>
-              <li>Custom DPI input.</li>
-              <li>JPG, PNG, and HEIC support.</li>
-              <li>No watermark added.</li>
-              <li>No account required.</li>
+              <li>Change image DPI from 10 to 1200.</li>
+              <li>Enter a custom whole-number DPI value.</li>
+              <li>Quick 72, 150, 200, 300, 350, 600 and 1200 DPI presets.</li>
+              <li>JPG and JPEG support.</li>
+              <li>PNG support.</li>
+              <li>HEIC and HEIF support.</li>
               <li>Browser-based DPI processing.</li>
-              <li>
-                Original pixel dimensions remain
-                unchanged.
-              </li>
-              <li>
-                Works on modern mobile and
-                desktop browsers.
-              </li>
+              <li>No account required.</li>
+              <li>No intentional watermark.</li>
+              <li>Original pixel dimensions remain unchanged.</li>
+              <li>Mobile and desktop browser support.</li>
             </ul>
           </div>
 
-          {/* DPI VS QUALITY */}
           <div
             style={{
               background:
                 "#fefce8",
               border:
                 "1px solid #fde68a",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
-              marginBottom:
-                14,
+              marginBottom: 14,
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
                   "0 0 8px",
               }}
             >
-              DPI vs Image Quality
+              Does Changing DPI Improve Image Quality?
             </h2>
 
             <p
@@ -1869,39 +2259,25 @@ export default function DpiChangerClient() {
                 margin: 0,
               }}
             >
-              DPI and pixel dimensions are
-              different. Changing DPI metadata
-              does not automatically create
-              additional image detail or increase
-              the number of pixels. If a print
-              service requires 300 DPI, setting
-              the image metadata to 300 DPI can
-              satisfy that metadata requirement,
-              while final print quality also
-              depends on the image's pixel
-              dimensions and physical print size.
+              Not by itself. Changing DPI metadata does not create additional pixels or recover missing image detail. For printing, useful resolution depends on both the image's pixel dimensions and the physical print size.
             </p>
           </div>
 
-          {/* COMMON VALUES */}
           <div
             style={{
               background:
                 "#fff",
               border:
                 "1px solid #eef2f7",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
-              marginBottom:
-                14,
+                marginBottom: 14,
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
@@ -1923,50 +2299,65 @@ export default function DpiChangerClient() {
                     "100%",
                   borderCollapse:
                     "collapse",
-                  fontSize:
-                    12,
+                  fontSize: 12,
                 }}
               >
+                <thead>
+                  <tr>
+                    <th
+                      style={{
+                        border:
+                          "1px solid #eef2f7",
+                        padding: 9,
+                        textAlign:
+                          "left",
+                        color:
+                          "#0f172a",
+                        background:
+                          "#f8fafc",
+                      }}
+                    >
+                      DPI
+                    </th>
+
+                    <th
+                      style={{
+                        border:
+                          "1px solid #eef2f7",
+                        padding: 9,
+                        textAlign:
+                          "left",
+                        color:
+                          "#0f172a",
+                        background:
+                          "#f8fafc",
+                      }}
+                    >
+                      Common use
+                    </th>
+                  </tr>
+                </thead>
+
                 <tbody>
                   {[
-                    [
-                      "72 DPI",
-                      "Common digital and screen workflows",
-                    ],
-                    [
-                      "150 DPI",
-                      "Basic print workflows",
-                    ],
-                    [
-                      "300 DPI",
-                      "Common high-quality print setting",
-                    ],
-                    [
-                      "600 DPI",
-                      "Higher-resolution print workflows",
-                    ],
-                    [
-                      "1200 DPI",
-                      "Specialized high-resolution workflows",
-                    ],
+                    ["72 DPI", "Common digital and screen workflows"],
+                    ["150 DPI", "Basic print workflows"],
+                    ["200 DPI", "Some document and print workflows"],
+                    ["300 DPI", "Common high-quality print setting"],
+                    ["350 DPI", "Some photo and print requirements"],
+                    ["600 DPI", "Higher-resolution print workflows"],
+                    ["1200 DPI", "Specialized high-resolution workflows"],
                   ].map(
-                    ([
-                      value,
-                      use,
-                    ]) => (
+                    ([value, use]) => (
                       <tr
-                        key={
-                          value
-                        }
+                        key={value}
                       >
                         <td
                           style={{
                             border:
                               "1px solid #eef2f7",
-                            padding:
-                              9,
-                            fontWeight:
-                              800,
+                            padding: 9,
+                            fontWeight: 800,
                             color:
                               "#0f172a",
                             whiteSpace:
@@ -1980,8 +2371,7 @@ export default function DpiChangerClient() {
                           style={{
                             border:
                               "1px solid #eef2f7",
-                            padding:
-                              9,
+                            padding: 9,
                           }}
                         >
                           {use}
@@ -1994,23 +2384,185 @@ export default function DpiChangerClient() {
             </div>
           </div>
 
+          <div
+            style={{
+              background:
+                "#f8fafc",
+              border:
+                "1px solid #e2e8f0",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              Image DPI Converter
+            </h2>
+
+            <p
+              style={{
+                margin: 0,
+              }}
+            >
+              This tool can also be used as a simple image DPI converter when you need to change the stored DPI value of a supported image. Upload the file, choose the required DPI, and download the updated version. The tool does not resize the image or add pixels.
+            </p>
+          </div>
+
+          {/* QUICK DPI */}
+
+          <div
+            style={{
+              background:
+                "#eff6ff",
+              border:
+                "1px solid #bfdbfe",
+              borderRadius: 15,
+              padding:
+                "18px 16px",
+              marginBottom: 14,
+            }}
+          >
+            <h2
+              style={{
+                fontSize: 19,
+                color:
+                  "#0f172a",
+                margin:
+                  "0 0 8px",
+              }}
+            >
+              Quick Change DPI
+            </h2>
+
+            <p
+              style={{
+                margin:
+                  "0 0 12px",
+              }}
+            >
+              Choose a common DPI value to set the DPI field instantly.
+            </p>
+
+            <div
+              style={{
+                display:
+                  "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit,minmax(140px,1fr))",
+                gap: 8,
+              }}
+            >
+              {[
+                [
+                  "Change Photo to 300 DPI",
+                  300,
+                  "For printing & documents",
+                ],
+                [
+                  "Change Image to 600 DPI",
+                  600,
+                  "For high-quality print",
+                ],
+                [
+                  "Set Image to 1200 DPI",
+                  1200,
+                  "For specialized print",
+                ],
+                [
+                  "Change JPG DPI",
+                  300,
+                  "JPG / JPEG DPI changer",
+                ],
+                [
+                  "Change PNG DPI",
+                  300,
+                  "PNG DPI metadata",
+                ],
+                [
+                  "HEIC to JPG + DPI",
+                  300,
+                  "Convert HEIC + set DPI",
+                ],
+              ].map(
+                ([
+                  label,
+                  val,
+                  sub,
+                ]: any) => (
+                  <button
+                    key={
+                      label
+                    }
+                    type="button"
+                    onClick={() =>
+                      setQuickDpi(
+                        val
+                      )
+                    }
+                    style={{
+                      padding: 12,
+                      background:
+                        "#fff",
+                      border:
+                        "1.5px solid #2563eb",
+                      borderRadius: 11,
+                      cursor:
+                        "pointer",
+                      textAlign:
+                        "left",
+                    }}
+                  >
+                    <b
+                      style={{
+                        fontSize: 12,
+                        color:
+                          "#0f172a",
+                      }}
+                    >
+                      {label} →
+                    </b>
+
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color:
+                          "#64748b",
+                        marginTop: 3,
+                      }}
+                    >
+                      {sub}
+                    </div>
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+
           {/* FAQ */}
+
           <div
             style={{
               background:
                 "#fff",
               border:
                 "1px solid #eef2f7",
-              borderRadius:
-                15,
+              borderRadius: 15,
               padding:
                 "18px 16px",
             }}
           >
             <h2
               style={{
-                fontSize:
-                  19,
+                fontSize: 19,
                 color:
                   "#0f172a",
                 margin:
@@ -2022,36 +2574,64 @@ export default function DpiChangerClient() {
 
             {[
               [
+                "What is an image DPI changer?",
+                "An image DPI changer updates the DPI or print-density metadata stored in a supported image file. It can be useful when a printing service, document workflow, or application requires a specific DPI value.",
+              ],
+              [
+                "How can I change image DPI online?",
+                "Upload your JPG, PNG, or HEIC image, enter a DPI value from 10 to 1200, and click Download. The DPI metadata is updated in your browser.",
+              ],
+              [
+                "Can I change a photo to 300 DPI?",
+                "Yes. Upload your photo and select 300 DPI or enter 300 manually. The tool updates the DPI metadata without changing the image's pixel dimensions.",
+              ],
+              [
+                "Can I change an image to 600 DPI?",
+                "Yes. Select the 600 DPI preset or enter 600 in the custom DPI field and download the updated image.",
+              ],
+              [
+                "Can I set an image to 1200 DPI?",
+                "Yes. The tool supports custom whole-number values from 10 through 1200 DPI, including 1200 DPI.",
+              ],
+              [
                 "Is this DPI changer free?",
-                "Yes. NEXORA's DPI Changer is free to use and does not require an account.",
+                "Yes. NEXORA's Image DPI Changer is free to use and does not require an account.",
               ],
               [
                 "Is my image uploaded to a server?",
-                "The DPI operation is performed in your browser. NEXORA does not need to upload your image to its own server for this operation.",
-              ],
-              [
-                "Can I change an image to 300 DPI?",
-                "Yes. Enter 300 in the DPI field or select the 300 DPI preset and download the result.",
-              ],
-              [
-                "Can I use a custom DPI?",
-                "Yes. You can enter any whole-number DPI from 10 through 1200.",
+                "The DPI operation is performed in your browser. NEXORA does not need to upload your image to its own server for this DPI operation.",
               ],
               [
                 "Does changing DPI increase image resolution?",
-                "No. DPI metadata and pixel dimensions are different. Changing DPI alone does not add new image detail.",
+                "No. DPI metadata and pixel dimensions are different. Changing DPI alone does not add new pixels or create additional image detail.",
               ],
               [
-                "Does the tool support HEIC?",
+                "Does changing DPI make a photo higher quality?",
+                "Not by itself. Changing the DPI value does not create missing image detail. Print quality also depends on the image's pixel dimensions and physical print size.",
+              ],
+              [
+                "Does this tool support JPG?",
+                "Yes. JPG and JPEG images are supported.",
+              ],
+              [
+                "Does this tool support PNG?",
+                "Yes. PNG images are supported and their physical pixel density metadata can be updated.",
+              ],
+              [
+                "Does this tool support HEIC?",
                 "Yes. HEIC and HEIF images can be converted to JPG in the browser before the DPI metadata is processed.",
               ],
               [
-                "Does the tool add a watermark?",
-                "No. The downloaded result does not intentionally add a NEXORA watermark.",
+                "Can I use this DPI changer on iPhone?",
+                "Yes. The tool is designed to work in modern mobile browsers, including supported browsers on iPhone and Android devices.",
               ],
               [
-                "Can I use this on iPhone or Android?",
-                "Yes. The tool is designed for modern mobile browsers as well as desktop browsers.",
+                "Does the downloaded image have a watermark?",
+                "No. The tool does not intentionally add a NEXORA watermark to the downloaded result.",
+              ],
+              [
+                "Will changing DPI change my image dimensions?",
+                "No. When only DPI metadata is changed, the image's pixel width and height remain the same.",
               ],
             ].map(
               ([
@@ -2065,24 +2645,20 @@ export default function DpiChangerClient() {
                   style={{
                     border:
                       "1px solid #eef2f7",
-                    borderRadius:
-                      10,
+                    borderRadius: 10,
                     padding:
                       "10px 12px",
-                    marginTop:
-                      8,
+                    marginTop: 8,
                   }}
                 >
                   <summary
                     style={{
-                      fontWeight:
-                        700,
+                      fontWeight: 700,
                       color:
                         "#0f172a",
                       cursor:
                         "pointer",
-                      fontSize:
-                        12,
+                      fontSize: 12,
                     }}
                   >
                     {question}
@@ -2094,8 +2670,7 @@ export default function DpiChangerClient() {
                         "#64748b",
                       margin:
                         "8px 0 0",
-                      fontSize:
-                        12,
+                      fontSize: 12,
                       lineHeight:
                         1.65,
                     }}
@@ -2108,11 +2683,11 @@ export default function DpiChangerClient() {
           </div>
         </section>
 
-        {/* INTERNAL LINKS */}
+        {/* SAFE INTERNAL LINKS */}
+
         <div
           style={{
-            marginTop:
-              18,
+            marginTop: 18,
             display:
               "grid",
             gridTemplateColumns:
@@ -2125,20 +2700,16 @@ export default function DpiChangerClient() {
             style={{
               textDecoration:
                 "none",
-              padding:
-                12,
+              padding: 12,
               border:
                 "1px solid #e2e8f0",
-              borderRadius:
-                11,
+              borderRadius: 11,
               background:
                 "#f8fafc",
               color:
                 "#0f172a",
-              fontWeight:
-                700,
-              fontSize:
-                12,
+              fontWeight: 700,
+              fontSize: 12,
               textAlign:
                 "center",
             }}
@@ -2151,20 +2722,16 @@ export default function DpiChangerClient() {
             style={{
               textDecoration:
                 "none",
-              padding:
-                12,
+              padding: 12,
               border:
                 "1px solid #e2e8f0",
-              borderRadius:
-                11,
+              borderRadius: 11,
               background:
                 "#f8fafc",
               color:
                 "#0f172a",
-              fontWeight:
-                700,
-                fontSize:
-                12,
+              fontWeight: 700,
+              fontSize: 12,
               textAlign:
                 "center",
             }}
