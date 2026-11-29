@@ -1,4 +1,11 @@
-"use client";
+export const metadata = {
+  title: "Disclaimer - NEXORA",
+  description: "Disclaimer for NEXORA. Read about general information, professional advice and external links.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function Page() {
   return (
@@ -13,7 +20,6 @@ export default function Page() {
       <main>
         <div style={{ textAlign: "center", padding: "45px 0 15px", width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
           <h1 style={{ fontSize: 36 }}><span style={{ color: "#6c5ce7" }}>Disclaimer</span></h1>
-          <p style={{ color: "#676778" }}>Last updated: 10 October 2026</p>
         </div>
 
         <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
@@ -31,17 +37,10 @@ export default function Page() {
             <p style={{ color: "#44445a", fontSize: 14.5, marginBottom: 8 }}>By using NEXORA, you consent to this disclaimer.</p>
 
             <h2 style={{ fontSize: 18, margin: "16px 0 6px" }}>Contact</h2>
-            <p style={{ color: "#44445a", fontSize: 14.5 }}>If you need clarification: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a></p>
+            <p style={{ color: "#44445a", fontSize: 14.5 }}>If you need clarification, please visit our <a href="/contact" style={{ color: "#6c5ce7", fontWeight: 700 }}>Contact Page</a>.</p>
           </div>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "30px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 30 }}>
-        <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 20 }}>
-          <div><b style={{ color: "#171725" }}>NEXORA</b><div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 10 }}><a href="/" style={{ textDecoration: "none", color: "inherit" }}>Home</a><a href="/about" style={{ textDecoration: "none", color: "inherit" }}>About</a><a href="/contact" style={{ textDecoration: "none", color: "inherit" }}>Contact</a><a href="/privacy" style={{ textDecoration: "none", color: "inherit" }}>Privacy</a><a href="/terms" style={{ textDecoration: "none", color: "inherit" }}>Terms</a><a href="/disclaimer" style={{ textDecoration: "none", color: "inherit" }}>Disclaimer</a><a href="/sitemap.xml" style={{ textDecoration: "none", color: "inherit" }}>Sitemap</a></div></div>
-          <div>© 2026 NEXORA</div>
-        </div>
-      </footer>
     </div>
   );
 }
