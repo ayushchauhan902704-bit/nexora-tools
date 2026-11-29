@@ -146,7 +146,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: `${SITE_URL}/og-dpi.jpg`,
+        url: `${SITE_URL}og-image-dpi-changer.jpg`,
         width: 1200,
         height: 630,
         alt: "Image DPI Changer Online – Change Photo DPI",
