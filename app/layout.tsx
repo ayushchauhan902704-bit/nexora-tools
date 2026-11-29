@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Free online tools for images, PDFs, calculators, text, video and everyday tasks. Simple, fast and easy to use.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "THE NEXORA TOOLS - Free Online Tools",
