@@ -1,4 +1,11 @@
-"use client";
+export const metadata = {
+  title: "Terms of Service - NEXORA",
+  description: "Terms of Service for NEXORA. Read the terms for using our free online tools.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function Page() {
   const h2: any = { fontSize: 18, margin: "16px 0 6px" };
@@ -15,7 +22,6 @@ export default function Page() {
       <main>
         <div style={{ textAlign: "center", padding: "45px 0 15px", width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
           <h1 style={{ fontSize: 36, letterSpacing: -0.8 }}>Terms of <span style={{ color: "#6c5ce7" }}>Service</span></h1>
-          <p style={{ color: "#676778" }}>Last updated: 10 October 2026</p>
         </div>
 
         <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto" }}>
@@ -30,7 +36,7 @@ export default function Page() {
             <p style={p}>Our tools are for general information only. For example, BMI is an estimate, not medical advice. Loan EMI calculations are approximate, please confirm with your bank. We provide tools &quot;as is&quot; without any warranty.</p>
 
             <h2 style={h2}>4. Intellectual Property</h2>
-            <p style={p}>Design, logo, and code of NEXORA belongs to Ayush Chauhan. You can share our tools link, but don&apos;t copy entire site content without permission.</p>
+            <p style={p}>Design, logo, and code of NEXORA belongs to NEXORA. You can share our tools link, but don&apos;t copy entire site content without permission.</p>
 
             <h2 style={h2}>5. Limitation of Liability</h2>
             <p style={p}>NEXORA will not be liable for any loss or damage from using our tools. Use your own judgment for important financial / medical decisions.</p>
@@ -39,17 +45,10 @@ export default function Page() {
             <p style={p}>We may update these Terms anytime. Continued use after update means you accept new Terms.</p>
 
             <h2 style={h2}>7. Contact</h2>
-            <p style={p}>Email: <a href="mailto:ayushchauhan902704@gmail.com" style={{ color: "#6c5ce7", fontWeight: 700 }}>ayushchauhan902704@gmail.com</a> | Phone: +91 9389641559 | Dehradun, Uttarakhand</p>
+            <p style={p}>For any questions, please visit our <a href="/contact" style={{ color: "#6c5ce7", fontWeight: 700 }}>Contact Page</a>.</p>
           </div>
         </div>
       </main>
-
-      <footer style={{ borderTop: "1px solid #e8e8ef", padding: "36px 0", background: "#fff", color: "#747486", fontSize: 13, marginTop: 30 }}>
-        <div style={{ width: "min(900px,calc(100% - 32px))", margin: "auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 20 }}>
-          <div><b style={{ color: "#171725" }}>NEXORA</b><div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 10 }}><a href="/" style={{ textDecoration: "none", color: "inherit" }}>Home</a><a href="/about" style={{ textDecoration: "none", color: "inherit" }}>About</a><a href="/contact" style={{ textDecoration: "none", color: "inherit" }}>Contact</a><a href="/privacy" style={{ textDecoration: "none", color: "inherit" }}>Privacy</a><a href="/terms" style={{ textDecoration: "none", color: "inherit" }}>Terms</a><a href="/disclaimer" style={{ textDecoration: "none", color: "inherit" }}>Disclaimer</a><a href="/sitemap.xml" style={{ textDecoration: "none", color: "inherit" }}>Sitemap</a></div></div>
-          <div>© 2026 NEXORA – Built by Ayush Chauhan</div>
-        </div>
-      </footer>
     </div>
   );
 }
