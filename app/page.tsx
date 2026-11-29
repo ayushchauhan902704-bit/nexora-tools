@@ -44,7 +44,7 @@ const TOOLS = [
 const CATS = ["ALL","IMAGE","PDF","CALCULATOR","TEXT","VIDEO"];
 
 const FAQS = [
-  { q:"Is NEXORA Tools really 100% free?", a:"Yes. All tools are completely free forever. No sign-up, no hidden charges, no watermark and no daily limit." },
+  { q:"Is THENEXORATOOLS really 100% free?", a:"Yes. All tools are completely free forever. No sign-up, no hidden charges, no watermark and no daily limit." },
   { q:"Are my files safe and private?", a:"Yes. All tools run inside your browser. Your photos, PDFs and videos never upload to our server." },
   { q:"How to compress image to exact 20KB or 50KB?", a:"Open Compress Image, upload your JPG / PNG, select 20KB or 50KB, and download. Perfect for exam and college forms." },
   { q:"Do I need to create an account?", a:"No. You can use every tool without sign-up or login. Just open the tool, use it and download." },
@@ -60,21 +60,22 @@ export default function Home(){
   });
   return (
     <div style={{background:"#ffffff", color:"#111827", fontFamily:"Inter, system-ui, sans-serif", fontSize:13}}>
-      {/* HEADER */}
-      <header style={{display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 16px", borderBottom:"1px solid #f3f4f6", position:"sticky", top:0, background:"#fff", zIndex:10, maxWidth:1100, margin:"0 auto", width:"100%", boxSizing:"border-box"}}>
-        <a href="/" style={{fontWeight:800, fontSize:19, color:"#111827", textDecoration:"none"}}>NEXORA<span style={{color:"#ec4899"}}>.</span></a>
-        <nav style={{display:"flex", gap:16, fontSize:13}}><a href="/" style={{color:"#111827", textDecoration:"none", fontWeight:600}}>Home</a><a href="/tools" style={{color:"#6b7280", textDecoration:"none"}}>All Tools</a><a href="/about" style={{color:"#6b7280", textDecoration:"none"}}>About</a><a href="/contact" style={{color:"#6b7280", textDecoration:"none"}}>Contact</a></nav>
-        <a href="#tools" style={{background:"#111827", color:"#fff", padding:"8px 14px", borderRadius:99, textDecoration:"none", fontWeight:600, fontSize:12}}>Explore Tools →</a>
+      {/* HEADER - CLEAN */}
+      <header style={{display:"flex", justifyContent:"space-between", alignItems:"center", padding:"14px 16px", borderBottom:"1px solid #f3f4f6", position:"sticky", top:0, background:"#fff", zIndex:10, maxWidth:1100, margin:"0 auto", width:"100%", boxSizing:"border-box"}}>
+        <a href="/" style={{fontWeight:800, fontSize:16, color:"#111827", textDecoration:"none", letterSpacing:0.5, whiteSpace:"nowrap"}}>THENEXORATOOLS<span style={{color:"#ec4899"}}>.</span></a>
+        <div style={{display:"flex", alignItems:"center", gap:14}}>
+          <a href="/tools" style={{color:"#6b7280", textDecoration:"none", fontSize:13, fontWeight:600}}>All Tools</a>
+          <a href="#tools" style={{background:"#111827", color:"#fff", padding:"8px 14px", borderRadius:99, textDecoration:"none", fontWeight:600, fontSize:12, whiteSpace:"nowrap"}}>Explore →</a>
+        </div>
       </header>
 
-      {/* HERO */}
-      <section style={{padding:"38px 16px 22px", textAlign:"center", maxWidth:760, margin:"0 auto"}}>
+      {/* HERO - CLEAN, SINGLE BUTTON */}
+      <section style={{padding:"36px 16px 22px", textAlign:"center", maxWidth:760, margin:"0 auto"}}>
         <span style={{background:"#fdf2f8", color:"#ec4899", padding:"6px 12px", borderRadius:99, fontSize:11, fontWeight:700, letterSpacing:0.5}}>FREE • NO WATERMARK • 100% PRIVATE</span>
         <h1 style={{fontSize:34, lineHeight:1.15, margin:"14px 0 10px", fontWeight:800}}>Every Tool You Need.<br/><span style={{color:"#ec4899"}}>In One Place.</span></h1>
         <p style={{fontSize:14, color:"#6b7280", lineHeight:1.65, maxWidth:600, margin:"0 auto"}}>Compress Image to Any KB • Video Compressor • Image to Text • Text to Speech • PDF Tools in HD — Free forever.</p>
-        <div style={{display:"flex", gap:10, justifyContent:"center", marginTop:18, flexWrap:"wrap"}}>
-          <a href="#tools" style={{background:"#ec4899", color:"#fff", padding:"11px 20px", borderRadius:99, textDecoration:"none", fontWeight:700, fontSize:13}}>Explore All Tools →</a>
-          <a href="/compress-image" style={{background:"#f0fdf4", border:"1px solid #bbf7d0", color:"#15803d", padding:"11px 20px", borderRadius:99, textDecoration:"none", fontWeight:700, fontSize:13}}>Compress Image to 20KB</a>
+        <div style={{marginTop:18}}>
+          <a href="#tools" style={{background:"#ec4899", color:"#fff", padding:"11px 24px", borderRadius:99, textDecoration:"none", fontWeight:700, fontSize:13, display:"inline-block"}}>Explore All Tools →</a>
         </div>
         <p style={{fontSize:12, color:"#9ca3af", marginTop:14}}>Trusted by students, creators & small businesses • No sign-up needed</p>
       </section>
@@ -109,7 +110,7 @@ export default function Home(){
 
       {/* WHY */}
       <section style={{maxWidth:1100, margin:"28px auto 0", padding:"0 16px"}}>
-        <h2 style={{fontSize:21, margin:"0 0 6px"}}>Why NEXORA Tools?</h2>
+        <h2 style={{fontSize:21, margin:"0 0 6px"}}>Why THENEXORATOOLS?</h2>
         <p style={{color:"#6b7280", lineHeight:1.65, fontSize:13, margin:0}}>Simple, private and exact.</p>
         <div style={{display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(220px, 1fr))", gap:12, marginTop:14}}>
           <div style={{background:"#fdf2f8", borderRadius:14, padding:14}}><b style={{fontSize:13, color:"#be185d"}}>100% Private</b><p style={{color:"#4b5563", lineHeight:1.6, fontSize:12.5, margin:"6px 0 0"}}>Files never upload to server. Everything runs in your browser.</p></div>
@@ -144,8 +145,8 @@ export default function Home(){
       <section style={{maxWidth:760, margin:"28px auto 0", padding:"0 16px 20px", textAlign:"center"}}>
         <span style={{background:"#fdf2f8", color:"#ec4899", padding:"5px 12px", borderRadius:99, fontSize:11, fontWeight:800, letterSpacing:1}}>FOUNDER</span>
         <h2 style={{fontSize:21, margin:"10px 0 8px"}}>Meet the Founder — Ayush Chauhan</h2>
-        <img src="/ayushchauhan.jpg" alt="Ayush Chauhan - Founder of NEXORA Tools" style={{width:180, height:180, objectFit:"cover", borderRadius:"50%", border:"3px solid #fce7f3", marginTop:8}} />
-        <p style={{color:"#6b7280", fontSize:13, lineHeight:1.7, margin:"14px auto 0", maxWidth:600}}>Ayush Chauhan is the founder of NEXORA Tools. He built this platform to give students, creators and small businesses free, fast and private tools — without watermark, sign-up or hidden charges.</p>
+        <img src="/ayushchauhan.jpg" alt="Ayush Chauhan - Founder of THENEXORATOOLS" style={{width:180, height:180, objectFit:"cover", borderRadius:"50%", border:"3px solid #fce7f3", marginTop:8}} />
+        <p style={{color:"#6b7280", fontSize:13, lineHeight:1.7, margin:"14px auto 0", maxWidth:600}}>Ayush Chauhan is the founder of THENEXORATOOLS. He built this platform to give students, creators and small businesses free, fast and private tools — without watermark, sign-up or hidden charges.</p>
       </section>
     </div>
   );
