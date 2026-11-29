@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "All Tools - Nexora Tools | Free Online Tools",
-  description: "30+ Free Online Tools - No Watermark, No Ads. Image, PDF, Calculator Tools",
+  description: "37+ Free Online Tools - No Watermark, No Ads. Image, PDF, Calculator Tools",
 };
 
 export default function ToolsPage() {
@@ -30,15 +30,15 @@ export default function ToolsPage() {
       `}</style>
 
       <h1>All Tools - Free, No Watermark</h1>
-      <p className="sub">36 Tools - Organized by Category</p>
+      <p className="sub">37 Tools - Organized by Category</p>
 
       <div className="category-grid">
         <Link href="#video-tools" style={{textDecoration:"none"}}><div className="category-box" style={{borderColor:"#22c55e",background:"#f0fdf4"}}><h3>🎬 Video Tools</h3><p>1 Tool - NEW Compress</p></div></Link>
-        <Link href="#pdf-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>📄 PDF Tools</h3><p>6 Tools - Merge, Split, Convert</p></div></Link>
-        <Link href="#image-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>🖼️ Image Tools</h3><p>8 Tools - DPI, OCR, BG Remover, Passport</p></div></Link>
-        <Link href="#calculator-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>🧮 Calculator Tools</h3><p>6 Tools - Age, BMI, EMI</p></div></Link>
-        <Link href="#text-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>📝 Text Tools</h3><p>8 Tools - TTS, Counter, Humanizer</p></div></Link>
-        <Link href="#other-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>⚡ Other Tools</h3><p>7 Tools - Speed Test, QR, Resume</p></div></Link>
+        <Link href="#pdf-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>📄 PDF Tools</h3><p>5 Tools - Merge, Split, Convert</p></div></Link>
+        <Link href="#image-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>🖼️ Image Tools</h3><p>7 Tools - DPI, OCR, BG Remover, Passport</p></div></Link>
+        <Link href="#calculator-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>🧮 Calculator Tools</h3><p>8 Tools - Age, BMI, EMI, Tip, Salary</p></div></Link>
+        <Link href="#text-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>📝 Text Tools</h3><p>6 Tools - TTS, Counter, Humanizer</p></div></Link>
+        <Link href="#other-tools" style={{textDecoration:"none"}}><div className="category-box"><h3>⚡ Other Tools</h3><p>10 Tools - Speed Test, QR, Fun Tools</p></div></Link>
       </div>
 
       <h2 className="section-title" id="video-tools" style={{borderLeftColor:"#22c55e"}}>🎬 Video Tools</h2>
@@ -53,7 +53,6 @@ export default function ToolsPage() {
         <Link className="card" href="/pdf-to-word">PDF to Word</Link>
         <Link className="card" href="/word-to-pdf">Word to PDF</Link>
         <Link className="card" href="/pdf-merge-split">PDF Merge Split</Link>
-        <Link className="card" href="/image-to-word">Image to Word</Link>
       </div>
 
       <h2 className="section-title" id="image-tools">🖼️ Image Tools</h2>
@@ -64,7 +63,6 @@ export default function ToolsPage() {
         <Link className="card" href="/passport-size-photo-maker">Passport Photo</Link>
         <Link className="card" href="/compress-image">Compress Image</Link>
         <Link className="card" href="/qr-code-generator">QR Generator</Link>
-        <Link className="card" href="/mirror">Mirror</Link>
         <Link className="card" href="/handwriting-to-text">Handwriting to Text</Link>
       </div>
 
@@ -76,6 +74,8 @@ export default function ToolsPage() {
         <Link className="card" href="/loan-emi-calculator">Loan EMI</Link>
         <Link className="card" href="/discount-calculator">Discount Calc</Link>
         <Link className="card" href="/date-difference-calculator">Date Difference</Link>
+        <Link className="card" href="/tip-calculator">Tip Calculator</Link>
+        <Link className="card" href="/salary-counter">Salary Counter</Link>
       </div>
 
       <h2 className="section-title" id="text-tools">📝 Text Tools</h2>
@@ -86,8 +86,6 @@ export default function ToolsPage() {
         <Link className="card" href="/ai-text-humanizer">AI Humanizer</Link>
         <Link className="card" href="/password-generator">Password Gen</Link>
         <Link className="card" href="/unit-converter">Unit Converter</Link>
-        <Link className="card" href="/background-remover/english">BG Remover English</Link>
-        <Link className="card" href="/background-remover/spanish">BG Remover Spanish</Link>
       </div>
 
       <h2 className="section-title" id="other-tools">⚡ Other Tools</h2>
@@ -95,10 +93,13 @@ export default function ToolsPage() {
         <Link className="card pro" href="/internet-speed-test">⚡ Internet Speed Test PRO</Link>
         <Link className="card new" href="/love-calculator">❤️ Love Calculator NEW</Link>
         <Link className="card" href="/resume-builder">Resume Builder</Link>
-        <Link className="card" href="/instagram-reel-downloader">Insta Downloader</Link>
-        <Link className="card" href="/yt-thumbnail-downloader">YT Thumbnail</Link>
-        <Link className="card" href="/handwriting-to-text/english">Handwriting English</Link>
-        <Link className="card" href="/handwriting-to-text/spanish">Handwriting Spanish</Link>
+        <Link className="card" href="/invoice-generator">Invoice Generator</Link>
+        <Link className="card" href="/coin-flip-dice">🪙 Coin Flip & Dice</Link>
+        <Link className="card" href="/countdown-timer">⏳ Countdown Timer</Link>
+        <Link className="card" href="/cps-test">🖱️ CPS Test</Link>
+        <Link className="card" href="/random-team-generator">👥 Random Team Generator</Link>
+        <Link className="card" href="/reaction-time-test">⚡ Reaction Time Test</Link>
+        <Link className="card" href="/spin-wheel">🎡 Spin Wheel</Link>
       </div>
     </>
   );
