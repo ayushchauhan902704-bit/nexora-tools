@@ -3,7 +3,7 @@ import DpiChangerClient from "./DpiChangerClient";
 
 const SITE_URL = "https://thenexoratools.com";
 const PAGE_URL = `${SITE_URL}/image-dpi-changer`;
-const HINGLISH_URL = `${SITE_URL}/image-dpi-changer-hinglish`;
+const HINGLISH_URL = `${SITE_URL}/image-dpi-changer/hinglish`;
 
 const faqItems = [
   {
