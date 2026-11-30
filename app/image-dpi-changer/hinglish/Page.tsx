@@ -5,7 +5,7 @@ const SITE_URL =
   "https://thenexoratools.com";
 
 const PAGE_URL =
-  `${SITE_URL}/image-dpi-changer-hinglish`;
+  `${SITE_URL}/image-dpi-changer/hinglish`;
 
 const ENGLISH_PAGE_URL =
   `${SITE_URL}/image-dpi-changer`;
