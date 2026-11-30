@@ -3,6 +3,7 @@ import DpiChangerClient from "./DpiChangerClient";
 
 const SITE_URL = "https://thenexoratools.com";
 const PAGE_URL = `${SITE_URL}/image-dpi-changer`;
+const HINGLISH_URL = `${SITE_URL}/image-dpi-changer-hinglish`;
 
 const faqItems = [
   {
@@ -91,6 +92,11 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: PAGE_URL,
+    languages: {
+      en: PAGE_URL,
+      "hi-Latn": HINGLISH_URL,
+      "x-default": PAGE_URL,
+    },
   },
 
   robots: {
