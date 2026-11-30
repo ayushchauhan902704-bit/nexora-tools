@@ -1382,7 +1382,7 @@ const styles: Record<
   inputs: {
     display: "grid",
     gridTemplateColumns:
-      "repeat(2,minmax(0,1fr))",
+      "repeat(auto-fit,minmax(260px,1fr))",
     gap: 11,
   },
 
@@ -1392,6 +1392,7 @@ const styles: Record<
     color: "#4e4850",
     fontSize: 10,
     fontWeight: 850,
+    lineHeight: 1.35,
   },
 
   input: {
@@ -1407,6 +1408,7 @@ const styles: Record<
     fontSize: 12,
     fontWeight: 650,
     outline: "none",
+    minWidth: 0,
   },
 
   error: {
