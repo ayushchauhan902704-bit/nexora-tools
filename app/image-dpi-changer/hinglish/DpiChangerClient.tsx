@@ -8,7 +8,7 @@ const MIN_DPI = 10;
 const MAX_DPI = 1200;
 
 const TOOL_URL =
-  "https://thenexoratools.com/image-dpi-changer-hinglish";
+  "https://thenexoratools.com/image-dpi-changer/hinglish";
 
 const ENGLISH_TOOL_URL =
   "https://thenexoratools.com/image-dpi-changer";
