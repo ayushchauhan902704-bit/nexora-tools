@@ -3,6 +3,7 @@ import AgeCalculator from "./AgeCalculator";
 
 const SITE_URL = "https://thenexoratools.com";
 const PAGE_URL = `${SITE_URL}/age-calculator`;
+const HINGLISH_URL = `${SITE_URL}/age-calculator/hinglish`;
 
 const faqItems = [
   {
@@ -96,6 +97,12 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: PAGE_URL,
+
+    languages: {
+      en: PAGE_URL,
+      "hi-Latn": HINGLISH_URL,
+      "x-default": PAGE_URL,
+    },
   },
 
   robots: {
