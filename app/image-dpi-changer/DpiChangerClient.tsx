@@ -2732,7 +2732,7 @@ export default function DpiChangerClient() {
           </a>
 
           <a
-            href="/image-dpi-changer-hinglish"
+            href="/image-dpi-changer/hinglish"
             style={{
               textDecoration:
                 "none",
