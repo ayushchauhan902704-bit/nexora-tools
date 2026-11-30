@@ -2732,6 +2732,28 @@ export default function DpiChangerClient() {
           </a>
 
           <a
+            href="/image-dpi-changer-hinglish"
+            style={{
+              textDecoration:
+                "none",
+              padding: 12,
+              border:
+                "1px solid #e2e8f0",
+              borderRadius: 11,
+              background:
+                "#f8fafc",
+              color:
+                "#0f172a",
+              fontWeight: 700,
+              fontSize: 12,
+              textAlign:
+                "center",
+            }}
+          >
+            Hinglish Version →
+          </a>
+
+          <a
             href="/"
             style={{
               textDecoration:
