@@ -481,7 +481,7 @@ export default function Page() {
             {[
               { href: "/percentage-calculator", label: "Percentage Calculator" },
               { href: "/discount-calculator", label: "Discount Calculator" },
-              { href: "/sip-calculator", label: "SIP Calculator" },
+              { href: "/tip-calculator", label: "Tip Calculator" },
               { href: "/age-calculator", label: "Age Calculator" },
               { href: "/bmi-calculator", label: "BMI Calculator" },
               { href: "/", label: "All Tools →" },
