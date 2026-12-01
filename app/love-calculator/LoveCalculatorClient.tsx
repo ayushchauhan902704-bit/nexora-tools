@@ -10,6 +10,20 @@ import {
 
 type Gender = "male" | "female";
 
+type Relationship =
+  | "girlfriend"
+  | "boyfriend"
+  | "crush"
+  | "ex"
+  | "husband"
+  | "wife"
+  | "friend"
+  | "best-friend"
+  | "brother"
+  | "sister"
+  | "mother"
+  | "father";
+
 type Result = {
   percent: number;
   message: string;
@@ -27,55 +41,126 @@ type Particle = {
   symbol: string;
 };
 
+const RELATIONSHIPS: {
+  value: Relationship;
+  label: string;
+  emoji: string;
+}[] = [
+  {
+    value: "girlfriend",
+    label: "Girlfriend",
+    emoji: "👩‍❤️‍👨",
+  },
+  {
+    value: "boyfriend",
+    label: "Boyfriend",
+    emoji: "👨‍❤️‍👨",
+  },
+  {
+    value: "crush",
+    label: "Crush",
+    emoji: "😍",
+  },
+  {
+    value: "ex",
+    label: "Ex",
+    emoji: "💔",
+  },
+  {
+    value: "husband",
+    label: "Husband",
+    emoji: "💍",
+  },
+  {
+    value: "wife",
+    label: "Wife",
+    emoji: "💍",
+  },
+  {
+    value: "friend",
+    label: "Friend",
+    emoji: "🤝",
+  },
+  {
+    value: "best-friend",
+    label: "Best Friend",
+    emoji: "🫶",
+  },
+  {
+    value: "brother",
+    label: "Brother",
+    emoji: "👦",
+  },
+  {
+    value: "sister",
+    label: "Sister",
+    emoji: "👧",
+  },
+  {
+    value: "mother",
+    label: "Mother",
+    emoji: "👩",
+  },
+  {
+    value: "father",
+    label: "Father",
+    emoji: "👨",
+  },
+];
+
 const RESULT_MESSAGES = [
   {
     min: 90,
     emoji: "💖",
     message:
-      "An amazing match! Your names have a strong romantic vibe.",
+      "An amazing connection! Your names have a very strong bond and positive vibe.",
   },
   {
     min: 80,
     emoji: "😍",
     message:
-      "A beautiful connection! There is definitely some chemistry here.",
+      "A beautiful connection! There is definitely a strong chemistry or bond here.",
   },
   {
     min: 70,
     emoji: "💕",
     message:
-      "Great chemistry! This pair has a lovely connection.",
+      "Great connection! This pair has a lovely relationship and a positive vibe.",
   },
   {
     min: 60,
     emoji: "😊",
     message:
-      "A promising match! Good things can grow with time.",
+      "A promising connection! Good things can grow with time and understanding.",
   },
   {
     min: 50,
     emoji: "💗",
     message:
-      "There is a sweet connection here. Keep getting to know each other.",
+      "There is a sweet connection here. Keep caring, understanding, and enjoying the bond.",
   },
   {
     min: 40,
     emoji: "🙂",
     message:
-      "A friendly connection with room for something more.",
+      "A friendly connection with room for a stronger bond over time.",
   },
   {
     min: 0,
     emoji: "💫",
     message:
-      "Every connection is unique. Love cannot be measured by a number alone.",
+      "Every relationship is unique. This percentage is only for fun and entertainment.",
   },
 ];
 
 function getResult(percent: number): Result {
   const found =
-    RESULT_MESSAGES.find((item) => percent >= item.min) ??
-    RESULT_MESSAGES[RESULT_MESSAGES.length - 1];
+    RESULT_MESSAGES.find(
+      (item) => percent >= item.min
+    ) ??
+    RESULT_MESSAGES[
+      RESULT_MESSAGES.length - 1
+    ];
 
   return {
     percent,
@@ -91,9 +176,14 @@ function normalizeName(value: string): string {
 
   let result = "";
 
-  for (let i = 0; i < normalized.length; i++) {
+  for (
+    let i = 0;
+    i < normalized.length;
+    i++
+  ) {
     const char = normalized[i];
-    const code = normalized.charCodeAt(i);
+    const code =
+      normalized.charCodeAt(i);
 
     const isAsciiLetterOrNumber =
       (code >= 48 && code <= 57) ||
@@ -101,53 +191,70 @@ function normalizeName(value: string): string {
       (code >= 97 && code <= 122);
 
     const isLatinExtended =
-      (code >= 0x00c0 && code <= 0x024f);
+      code >= 0x00c0 &&
+      code <= 0x024f;
 
     const isGreek =
-      (code >= 0x0370 && code <= 0x03ff);
+      code >= 0x0370 &&
+      code <= 0x03ff;
 
     const isCyrillic =
-      (code >= 0x0400 && code <= 0x04ff);
+      code >= 0x0400 &&
+      code <= 0x04ff;
 
     const isArabic =
-      (code >= 0x0600 && code <= 0x06ff);
+      code >= 0x0600 &&
+      code <= 0x06ff;
 
     const isHebrew =
-      (code >= 0x0590 && code <= 0x05ff);
+      code >= 0x0590 &&
+      code <= 0x05ff;
 
     const isDevanagari =
-      (code >= 0x0900 && code <= 0x097f);
+      code >= 0x0900 &&
+      code <= 0x097f;
 
     const isBengali =
-      (code >= 0x0980 && code <= 0x09ff);
+      code >= 0x0980 &&
+      code <= 0x09ff;
 
     const isGurmukhi =
-      (code >= 0x0a00 && code <= 0x0a7f);
+      code >= 0x0a00 &&
+      code <= 0x0a7f;
 
     const isGujarati =
-      (code >= 0x0a80 && code <= 0x0aff);
+      code >= 0x0a80 &&
+      code <= 0x0aff;
 
     const isTamil =
-      (code >= 0x0b80 && code <= 0x0bff);
+      code >= 0x0b80 &&
+      code <= 0x0bff;
 
     const isTelugu =
-      (code >= 0x0c00 && code <= 0x0c7f);
+      code >= 0x0c00 &&
+      code <= 0x0c7f;
 
     const isKannada =
-      (code >= 0x0c80 && code <= 0x0cff);
+      code >= 0x0c80 &&
+      code <= 0x0cff;
 
     const isMalayalam =
-      (code >= 0x0d00 && code <= 0x0d7f);
+      code >= 0x0d00 &&
+      code <= 0x0d7f;
 
     const isThai =
-      (code >= 0x0e00 && code <= 0x0e7f);
+      code >= 0x0e00 &&
+      code <= 0x0e7f;
 
     const isCJK =
-      (code >= 0x3400 && code <= 0x4dbf) ||
-      (code >= 0x4e00 && code <= 0x9fff);
+      (code >= 0x3400 &&
+        code <= 0x4dbf) ||
+      (code >= 0x4e00 &&
+        code <= 0x9fff);
 
     const isHangul =
-      (code >= 0xac00 && code <= 0xd7af);
+      code >= 0xac00 &&
+      code <= 0xd7af;
 
     if (
       isAsciiLetterOrNumber ||
@@ -194,42 +301,69 @@ function calculateLove(
 
   let score = 0;
 
-  for (let i = 0; i < a.length; i++) {
-    score += a.charCodeAt(i) * (i + 1);
+  for (
+    let i = 0;
+    i < a.length;
+    i++
+  ) {
+    score +=
+      a.charCodeAt(i) *
+      (i + 1);
   }
 
-  for (let i = 0; i < b.length; i++) {
-    score += b.charCodeAt(i) * (i + 1);
+  for (
+    let i = 0;
+    i < b.length;
+    i++
+  ) {
+    score +=
+      b.charCodeAt(i) *
+      (i + 1);
   }
 
   const combined = a + b;
 
-  for (let i = 0; i < combined.length; i++) {
+  for (
+    let i = 0;
+    i < combined.length;
+    i++
+  ) {
     score += combined.charCodeAt(i);
   }
 
-  // FIXED: [...a] -> a.split("") for ES5 build
-  const commonLetters = new Set(
-    a.split("").filter((char) => b.includes(char))
-  );
+  const commonLetters =
+    new Set(
+      a
+        .split("")
+        .filter((char) =>
+          b.includes(char)
+        )
+    );
 
-  score += commonLetters.size * 7;
+  score +=
+    commonLetters.size * 7;
 
   if (gender1 !== gender2) {
     score += 11;
   }
 
-  // FIXED: [...a][0] -> a.split("")[0] for ES5 build
-  const firstA = a.split("")[0];
-  const firstB = b.split("")[0];
+  const firstA =
+    a.split("")[0];
 
-  if (firstA && firstA === firstB) {
+  const firstB =
+    b.split("")[0];
+
+  if (
+    firstA &&
+    firstA === firstB
+  ) {
     score += 9;
   }
 
-  const lengthDifference = Math.abs(
-    a.length - b.length
-  );
+  const lengthDifference =
+    Math.abs(
+      a.length - b.length
+    );
 
   score -= Math.min(
     lengthDifference * 2,
@@ -245,15 +379,133 @@ function calculateLove(
   );
 }
 
+function getRelationshipLabel(
+  relationship: Relationship
+): string {
+  return (
+    RELATIONSHIPS.find(
+      (item) =>
+        item.value === relationship
+    )?.label ??
+    "Connection"
+  );
+}
+
+function getRelationshipEmoji(
+  relationship: Relationship
+): string {
+  return (
+    RELATIONSHIPS.find(
+      (item) =>
+        item.value === relationship
+    )?.emoji ??
+    "❤️"
+  );
+}
+
+function getRelationshipMessage(
+  relationship: Relationship,
+  percent: number
+): string {
+  const label =
+    getRelationshipLabel(
+      relationship
+    );
+
+  if (
+    relationship ===
+      "brother" ||
+    relationship ===
+      "sister" ||
+    relationship ===
+      "mother" ||
+    relationship ===
+      "father"
+  ) {
+    if (percent >= 90) {
+      return `An amazing family bond! Your ${label.toLowerCase()} connection is showing a very strong love and care score.`;
+    }
+
+    if (percent >= 70) {
+      return `A strong family connection! Your ${label.toLowerCase()} bond has a lovely positive vibe.`;
+    }
+
+    if (percent >= 50) {
+      return `A sweet family bond! Your ${label.toLowerCase()} relationship has plenty of care and connection.`;
+    }
+
+    return `Every family relationship is unique. This ${label.toLowerCase()} result is simply a fun way to celebrate your bond.`;
+  }
+
+  if (
+    relationship ===
+      "friend" ||
+    relationship ===
+      "best-friend"
+  ) {
+    if (percent >= 90) {
+      return `An amazing friendship! Your ${label.toLowerCase()} bond shows a very strong connection.`;
+    }
+
+    if (percent >= 70) {
+      return `A great friendship! Your ${label.toLowerCase()} connection has a strong and positive vibe.`;
+    }
+
+    return `A fun friendship result! Keep enjoying the memories and connection you share.`;
+  }
+
+  if (
+    relationship === "ex"
+  ) {
+    if (percent >= 80) {
+      return `There is still a strong emotional vibe in this fun ${label.toLowerCase()} calculation.`;
+    }
+
+    if (percent >= 50) {
+      return `There may still be a meaningful connection in this fun ${label.toLowerCase()} result.`;
+    }
+
+    return `Sometimes the best connections become memories. This result is only for fun.`;
+  }
+
+  if (
+    percent >= 90
+  ) {
+    return `An amazing ${label.toLowerCase()} match! Your names have a very strong romantic vibe.`;
+  }
+
+  if (
+    percent >= 70
+  ) {
+    return `Great ${label.toLowerCase()} chemistry! This pair has a lovely romantic connection.`;
+  }
+
+  if (
+    percent >= 50
+  ) {
+    return `There is a sweet ${label.toLowerCase()} connection here. Keep getting to know each other.`;
+  }
+
+  return `Every connection is unique. This ${label.toLowerCase()} result is simply for fun and entertainment.`;
+}
+
 export default function LoveCalculatorClient() {
-  const [name1, setName1] = useState("");
-  const [name2, setName2] = useState("");
+  const [name1, setName1] =
+    useState("");
+
+  const [name2, setName2] =
+    useState("");
 
   const [gender1, setGender1] =
     useState<Gender | "">("");
 
   const [gender2, setGender2] =
     useState<Gender | "">("");
+
+  const [relationship, setRelationship] =
+    useState<Relationship>(
+      "crush"
+    );
 
   const [loading, setLoading] =
     useState(false);
@@ -271,17 +523,21 @@ export default function LoveCalculatorClient() {
     useState("");
 
   const resultRef =
-    useRef<HTMLDivElement>(null);
-
-  const timerRef =
-    useRef<ReturnType<typeof setTimeout> | null>(
+    useRef<HTMLDivElement>(
       null
     );
+
+  const timerRef =
+    useRef<
+      ReturnType<typeof setTimeout> | null
+    >(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) {
-        clearTimeout(timerRef.current);
+        clearTimeout(
+          timerRef.current
+        );
       }
     };
   }, []);
@@ -306,30 +562,53 @@ export default function LoveCalculatorClient() {
         { length: 32 },
         (_, i) => ({
           id: i,
-          left: 8 + Math.random() * 84,
-          delay: Math.random() * 0.55,
-          size: 13 + Math.random() * 18,
-          x: Math.random() * 100,
-          y: Math.random() * 100,
+          left:
+            8 +
+            Math.random() * 84,
+          delay:
+            Math.random() *
+            0.55,
+          size:
+            13 +
+            Math.random() *
+              18,
+          x:
+            Math.random() *
+            100,
+          y:
+            Math.random() *
+            100,
           rotation:
-            -180 + Math.random() * 360,
+            -180 +
+            Math.random() *
+              360,
           symbol:
-            symbols[i % symbols.length],
+            symbols[
+              i %
+                symbols.length
+            ],
         })
       );
 
-    setParticles(generated);
+    setParticles(
+      generated
+    );
 
     const scrollTimer =
       setTimeout(() => {
-        resultRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
+        resultRef.current?.scrollIntoView(
+          {
+            behavior:
+              "smooth",
+            block: "center",
+          }
+        );
       }, 100);
 
     return () =>
-      clearTimeout(scrollTimer);
+      clearTimeout(
+        scrollTimer
+      );
   }, [result]);
 
   const calculate = () => {
@@ -340,8 +619,11 @@ export default function LoveCalculatorClient() {
     setError("");
     setShareStatus("");
 
-    const first = name1.trim();
-    const second = name2.trim();
+    const first =
+      name1.trim();
+
+    const second =
+      name2.trim();
 
     if (!first || !second) {
       setError(
@@ -357,8 +639,17 @@ export default function LoveCalculatorClient() {
       return;
     }
 
+    if (!relationship) {
+      setError(
+        "Please select who you are calculating with."
+      );
+      return;
+    }
+
     if (timerRef.current) {
-      clearTimeout(timerRef.current);
+      clearTimeout(
+        timerRef.current
+      );
     }
 
     setResult(null);
@@ -372,21 +663,44 @@ export default function LoveCalculatorClient() {
         gender2
       );
 
-    const finalResult =
-      getResult(finalPercent);
+    const baseResult =
+      getResult(
+        finalPercent
+      );
+
+    const finalResult: Result =
+      {
+        percent:
+          finalPercent,
+        emoji:
+          getRelationshipEmoji(
+            relationship
+          ),
+        message:
+          getRelationshipMessage(
+            relationship,
+            finalPercent
+          ),
+      };
 
     timerRef.current =
       setTimeout(() => {
         setLoading(false);
-        setResult(finalResult);
-        timerRef.current = null;
+        setResult(
+          finalResult
+        );
+        timerRef.current =
+          null;
       }, 1800);
   };
 
   const handleKeyDown = (
     event: KeyboardEvent<HTMLInputElement>
   ) => {
-    if (event.key === "Enter") {
+    if (
+      event.key ===
+      "Enter"
+    ) {
       event.preventDefault();
       calculate();
     }
@@ -394,14 +708,21 @@ export default function LoveCalculatorClient() {
 
   const reset = () => {
     if (timerRef.current) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
+      clearTimeout(
+        timerRef.current
+      );
+
+      timerRef.current =
+        null;
     }
 
     setName1("");
     setName2("");
     setGender1("");
     setGender2("");
+    setRelationship(
+      "crush"
+    );
     setResult(null);
     setParticles([]);
     setError("");
@@ -409,56 +730,75 @@ export default function LoveCalculatorClient() {
     setLoading(false);
   };
 
-  const shareResult = async () => {
-    if (!result) {
-      return;
-    }
-
-    const shareText =
-      `${name1.trim()} ❤️ ${name2.trim()} — Love Match ${result.percent}%\n\n` +
-      `${result.message}\n\n` +
-      `Try the Love Calculator on thenexoratools.com`;
-
-    try {
-      if (
-        typeof navigator !== "undefined" &&
-        navigator.share
-      ) {
-        await navigator.share({
-          title: "Love Calculator",
-          text: shareText,
-          url: window.location.href,
-        });
-
-        setShareStatus(
-          "Shared successfully."
-        );
-
+  const shareResult =
+    async () => {
+      if (!result) {
         return;
       }
 
-      if (
-        typeof navigator !== "undefined" &&
-        navigator.clipboard
-      ) {
-        await navigator.clipboard.writeText(
-          shareText
+      const relationshipLabel =
+        getRelationshipLabel(
+          relationship
         );
+
+      const shareText =
+        `${name1.trim()} ❤️ ${name2.trim()} — ${relationshipLabel} Love Match ${result.percent}%\n\n` +
+        `${result.message}\n\n` +
+        `Try the Love Calculator on thenexoratools.com`;
+
+      try {
+        if (
+          typeof navigator !==
+            "undefined" &&
+          navigator.share
+        ) {
+          await navigator.share(
+            {
+              title:
+                "Love Calculator",
+              text:
+                shareText,
+              url:
+                window.location
+                  .href,
+            }
+          );
+
+          setShareStatus(
+            "Shared successfully."
+          );
+
+          return;
+        }
+
+        if (
+          typeof navigator !==
+            "undefined" &&
+          navigator.clipboard
+        ) {
+          await navigator.clipboard.writeText(
+            shareText
+          );
+
+          setShareStatus(
+            "Result copied to clipboard."
+          );
+
+          return;
+        }
 
         setShareStatus(
-          "Result copied to clipboard."
+          "Sharing is not available on this device."
         );
-
-        return;
+      } catch {
+        // User cancelled native sharing.
       }
+    };
 
-      setShareStatus(
-        "Sharing is not available on this device."
-      );
-    } catch {
-      // The user cancelled native sharing.
-    }
-  };
+  const selectedRelationship =
+    getRelationshipLabel(
+      relationship
+    );
 
   return (
     <main className="love-page">
@@ -596,7 +936,7 @@ export default function LoveCalculatorClient() {
         }
 
         .hero p {
-          max-width: 550px;
+          max-width: 580px;
           margin: 0 auto;
           color: #76636c;
           font-size: 11.5px;
@@ -632,7 +972,7 @@ export default function LoveCalculatorClient() {
           padding: 20px;
           box-shadow:
             0 25px 80px
-              rgba(236, 72, 153, 0.10),
+              rgba(236, 72, 153, 0.1),
             0 5px 18px
               rgba(30, 10, 20, 0.04);
         }
@@ -663,6 +1003,86 @@ export default function LoveCalculatorClient() {
           font-size: 13px;
           font-weight: 950;
           letter-spacing: -0.2px;
+        }
+
+        .relationship-label {
+          display: block;
+          margin: 0 0 7px;
+          font-size: 10px;
+          font-weight: 850;
+          color: #634b55;
+        }
+
+        .relationship-scroll {
+          display: flex;
+          gap: 7px;
+          overflow-x: auto;
+          padding: 2px 1px 8px;
+          scrollbar-width: thin;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .relationship-scroll::-webkit-scrollbar {
+          height: 4px;
+        }
+
+        .relationship-option {
+          flex: 0 0 auto;
+          min-width: 88px;
+          border: 1px solid #f4d5e2;
+          background: #fff;
+          border-radius: 12px;
+          padding: 8px 9px;
+          cursor: pointer;
+          color: #634b55;
+          font-size: 9.5px;
+          font-weight: 850;
+          transition:
+            border-color 0.16s ease,
+            background 0.16s ease,
+            transform 0.16s ease;
+        }
+
+        .relationship-option:hover {
+          transform: translateY(-1px);
+        }
+
+        .relationship-option.active {
+          border-color: #ec4899;
+          background:
+            linear-gradient(
+              180deg,
+              #fff4f9,
+              #fff0f7
+            );
+          color: #9d174d;
+          box-shadow:
+            0 5px 16px
+              rgba(236, 72, 153, 0.08);
+        }
+
+        .relationship-option-emoji {
+          display: block;
+          font-size: 18px;
+          line-height: 1;
+          margin-bottom: 4px;
+        }
+
+        .relationship-option-text {
+          display: block;
+          white-space: nowrap;
+        }
+
+        .selected-info {
+          margin: 1px 0 13px;
+          padding: 8px 10px;
+          border-radius: 10px;
+          background: #fff7fb;
+          border: 1px solid #fce7f3;
+          color: #9d174d;
+          font-size: 10px;
+          font-weight: 800;
+          text-align: center;
         }
 
         .field {
@@ -959,7 +1379,9 @@ export default function LoveCalculatorClient() {
                 )
               )
               scale(1.18)
-              rotate(var(--rotation));
+              rotate(
+                var(--rotation)
+              );
           }
         }
 
@@ -1011,6 +1433,15 @@ export default function LoveCalculatorClient() {
           margin-bottom: 3px;
         }
 
+        .relationship-result {
+          color: #9d174d;
+          font-size: 10px;
+          font-weight: 950;
+          text-transform: uppercase;
+          letter-spacing: 0.7px;
+          margin-bottom: 3px;
+        }
+
         .percentage {
           margin: 0;
           font-size: clamp(
@@ -1037,7 +1468,7 @@ export default function LoveCalculatorClient() {
         }
 
         .message {
-          max-width: 455px;
+          max-width: 500px;
           margin: 10px auto 0;
           color: #5f4b54;
           font-size: 11.5px;
@@ -1208,6 +1639,10 @@ export default function LoveCalculatorClient() {
           .result {
             min-height: 330px;
           }
+
+          .relationship-option {
+            min-width: 82px;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1228,7 +1663,8 @@ export default function LoveCalculatorClient() {
           className="brand"
           aria-label="thenexoratools home"
         >
-          thenexora<span>tools</span>
+          thenexora
+          <span>tools</span>
         </a>
 
         <a
@@ -1242,183 +1678,292 @@ export default function LoveCalculatorClient() {
       <div className="container">
         <section className="hero">
           <div className="badge">
-            💗 Free • Fast • Just for Fun
+            💗 Free • Fun • For Everyone
           </div>
 
           <h1>
-            Love Calculator{" "}
+            Love Calculator for
+            Everyone{" "}
             <span>❤️</span>
           </h1>
 
           <p>
-            Enter two names and discover
-            your fun love match percentage.
+            Calculate a fun love, friendship,
+            family or relationship match
+            between any two names.
           </p>
         </section>
 
         <section className="card">
-          {!loading && !result && (
-            <>
-              <div className="section-title">
-                Enter your names
-              </div>
+          {!loading &&
+            !result && (
+              <>
+                <div className="section-title">
+                  Who are you calculating with?
+                </div>
 
-              <div className="field">
-                <label
-                  className="label"
-                  htmlFor="name1"
-                >
-                  Your name
+                <label className="relationship-label">
+                  Choose a relationship
                 </label>
 
-                <input
-                  id="name1"
-                  className="input"
-                  type="text"
-                  value={name1}
-                  onChange={(e) =>
-                    setName1(
-                      e.target.value
-                    )
-                  }
-                  onKeyDown={
-                    handleKeyDown
-                  }
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  maxLength={60}
-                  aria-label="Your name"
-                />
-
-                <div className="gender-row">
-                  <button
-                    type="button"
-                    className={`gender-btn ${
-                      gender1 === "male"
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setGender1("male")
-                    }
-                    aria-pressed={
-                      gender1 === "male"
-                    }
-                  >
-                    👨 Male
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`gender-btn ${
-                      gender1 ===
-                      "female"
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setGender1(
-                        "female"
-                      )
-                    }
-                    aria-pressed={
-                      gender1 ===
-                      "female"
-                    }
-                  >
-                    👩 Female
-                  </button>
-                </div>
-              </div>
-
-              <div className="field">
-                <label
-                  className="label"
-                  htmlFor="name2"
-                >
-                  Crush / partner name
-                </label>
-
-                <input
-                  id="name2"
-                  className="input"
-                  type="text"
-                  value={name2}
-                  onChange={(e) =>
-                    setName2(
-                      e.target.value
-                    )
-                  }
-                  onKeyDown={
-                    handleKeyDown
-                  }
-                  placeholder="Enter their name"
-                  autoComplete="off"
-                  maxLength={60}
-                  aria-label="Crush or partner name"
-                />
-
-                <div className="gender-row">
-                  <button
-                    type="button"
-                    className={`gender-btn ${
-                      gender2 === "male"
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setGender2("male")
-                    }
-                    aria-pressed={
-                      gender2 === "male"
-                    }
-                  >
-                    👨 Male
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`gender-btn ${
-                      gender2 ===
-                      "female"
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setGender2(
-                        "female"
-                      )
-                    }
-                    aria-pressed={
-                      gender2 ===
-                      "female"
-                    }
-                  >
-                    👩 Female
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="calculate-btn"
-                onClick={calculate}
-                disabled={loading}
-              >
-                💘 Calculate Love Match
-              </button>
-
-              {error && (
                 <div
-                  className="error"
-                  role="alert"
-                  aria-live="polite"
+                  className="relationship-scroll"
+                  role="group"
+                  aria-label="Choose relationship"
                 >
-                  {error}
+                  {RELATIONSHIPS.map(
+                    (item) => (
+                      <button
+                        key={
+                          item.value
+                        }
+                        type="button"
+                        className={`relationship-option ${
+                          relationship ===
+                          item.value
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={() =>
+                          setRelationship(
+                            item.value
+                          )
+                        }
+                        aria-pressed={
+                          relationship ===
+                          item.value
+                        }
+                      >
+                        <span className="relationship-option-emoji">
+                          {
+                            item.emoji
+                          }
+                        </span>
+
+                        <span className="relationship-option-text">
+                          {
+                            item.label
+                          }
+                        </span>
+                      </button>
+                    )
+                  )}
                 </div>
-              )}
-            </>
-          )}
+
+                <div className="selected-info">
+                  {getRelationshipEmoji(
+                    relationship
+                  )}{" "}
+                  Calculating a fun match
+                  for your{" "}
+                  {selectedRelationship.toLowerCase()}
+                  {" "}
+                  connection
+                </div>
+
+                <div className="field">
+                  <label
+                    className="label"
+                    htmlFor="name1"
+                  >
+                    Your name
+                  </label>
+
+                  <input
+                    id="name1"
+                    className="input"
+                    type="text"
+                    value={name1}
+                    onChange={(e) =>
+                      setName1(
+                        e.target.value
+                      )
+                    }
+                    onKeyDown={
+                      handleKeyDown
+                    }
+                    placeholder="Enter your name"
+                    autoComplete="name"
+                    maxLength={60}
+                    aria-label="Your name"
+                  />
+
+                  <div className="gender-row">
+                    <button
+                      type="button"
+                      className={`gender-btn ${
+                        gender1 ===
+                        "male"
+                          ? "active"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        setGender1(
+                          "male"
+                        )
+                      }
+                      aria-pressed={
+                        gender1 ===
+                        "male"
+                      }
+                    >
+                      👨 Male
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`gender-btn ${
+                        gender1 ===
+                        "female"
+                          ? "active"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        setGender1(
+                          "female"
+                        )
+                      }
+                      aria-pressed={
+                        gender1 ===
+                        "female"
+                      }
+                    >
+                      👩 Female
+                    </button>
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label
+                    className="label"
+                    htmlFor="name2"
+                  >
+                    {selectedRelationship ===
+                    "Father"
+                      ? "Father's name"
+                      : selectedRelationship ===
+                        "Mother"
+                      ? "Mother's name"
+                      : selectedRelationship ===
+                        "Brother"
+                      ? "Brother's name"
+                      : selectedRelationship ===
+                        "Sister"
+                      ? "Sister's name"
+                      : selectedRelationship ===
+                        "Boyfriend"
+                      ? "Boyfriend's name"
+                      : selectedRelationship ===
+                        "Girlfriend"
+                      ? "Girlfriend's name"
+                      : selectedRelationship ===
+                        "Husband"
+                      ? "Husband's name"
+                      : selectedRelationship ===
+                        "Wife"
+                      ? "Wife's name"
+                      : selectedRelationship ===
+                        "Best Friend"
+                      ? "Best friend's name"
+                      : selectedRelationship ===
+                        "Friend"
+                      ? "Friend's name"
+                      : selectedRelationship ===
+                        "Ex"
+                      ? "Ex's name"
+                      : "Crush's name"}
+                  </label>
+
+                  <input
+                    id="name2"
+                    className="input"
+                    type="text"
+                    value={name2}
+                    onChange={(e) =>
+                      setName2(
+                        e.target.value
+                      )
+                    }
+                    onKeyDown={
+                      handleKeyDown
+                    }
+                    placeholder={`Enter ${selectedRelationship.toLowerCase()}'s name`}
+                    autoComplete="off"
+                    maxLength={60}
+                    aria-label={`${selectedRelationship} name`}
+                  />
+
+                  <div className="gender-row">
+                    <button
+                      type="button"
+                      className={`gender-btn ${
+                        gender2 ===
+                        "male"
+                          ? "active"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        setGender2(
+                          "male"
+                        )
+                      }
+                      aria-pressed={
+                        gender2 ===
+                        "male"
+                      }
+                    >
+                      👨 Male
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`gender-btn ${
+                        gender2 ===
+                        "female"
+                          ? "active"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        setGender2(
+                          "female"
+                        )
+                      }
+                      aria-pressed={
+                        gender2 ===
+                        "female"
+                      }
+                    >
+                      👩 Female
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="calculate-btn"
+                  onClick={
+                    calculate
+                  }
+                  disabled={
+                    loading
+                  }
+                >
+                  💘 Calculate{" "}
+                  {selectedRelationship}{" "}
+                  Match
+                </button>
+
+                {error && (
+                  <div
+                    className="error"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    {error}
+                  </div>
+                )}
+              </>
+            )}
 
           {loading && (
             <div
@@ -1434,119 +1979,166 @@ export default function LoveCalculatorClient() {
                 </div>
 
                 <div className="loading-text">
-                  Measuring your love connection...
+                  Calculating your{" "}
+                  {selectedRelationship.toLowerCase()} connection...
                 </div>
 
                 <div className="loading-sub">
-                  Your result is almost ready
+                  Your result is
+                  almost ready
                 </div>
               </div>
             </div>
           )}
 
-          {!loading && result && (
-            <div
-              ref={resultRef}
-              id="result"
-              className="result"
-            >
-              <div className="celebration">
-                {particles.map(
-                  (particle) => (
-                    <span
-                      key={
-                        particle.id
-                      }
-                      className="particle"
-                      style={
+          {!loading &&
+            result && (
+              <div
+                ref={
+                  resultRef
+                }
+                id="result"
+                className="result"
+              >
+                <div className="celebration">
+                  {particles.map(
+                    (
+                      particle
+                    ) => (
+                      <span
+                        key={
+                          particle.id
+                        }
+                        className="particle"
+                        style={
+                          {
+                            left: `${particle.left}%`,
+                            fontSize: `${particle.size}px`,
+                            animationDelay: `${particle.delay}s`,
+                            "--x": `${particle.x}`,
+                            "--y": `${particle.y}`,
+                            "--rotation": `${particle.rotation}deg`,
+                          } as CSSProperties
+                        }
+                      >
                         {
-                          left: `${particle.left}%`,
-                          fontSize: `${particle.size}px`,
-                          animationDelay: `${particle.delay}s`,
-                          "--x": `${particle.x}`,
-                          "--y": `${particle.y}`,
-                          "--rotation": `${particle.rotation}deg`,
-                        } as CSSProperties
+                          particle.symbol
+                        }
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="result-content">
+                  <div className="result-emoji">
+                    {result.emoji}
+                  </div>
+
+                  <div className="names">
+                    {name1.trim()}{" "}
+                    ❤️{" "}
+                    {name2.trim()}
+                  </div>
+
+                  <div className="relationship-result">
+                    {selectedRelationship}{" "}
+                    Connection
+                  </div>
+
+                  <div
+                    className="percentage"
+                    aria-label={`${selectedRelationship} match ${result.percent} percent`}
+                  >
+                    {
+                      result.percent
+                    }%
+                  </div>
+
+                  <div className="match-label">
+                    {selectedRelationship}{" "}
+                    Love & Bond
+                  </div>
+
+                  <div className="message">
+                    {
+                      result.message
+                    }
+                  </div>
+
+                  <div className="result-actions">
+                    <button
+                      type="button"
+                      className="action share"
+                      onClick={
+                        shareResult
                       }
                     >
-                      {
-                        particle.symbol
+                      📤 Share Result
+                    </button>
+
+                    <button
+                      type="button"
+                      className="action again"
+                      onClick={
+                        reset
                       }
-                    </span>
-                  )
-                )}
-              </div>
+                    >
+                      🔄 Try Again
+                    </button>
+                  </div>
 
-              <div className="result-content">
-                <div className="result-emoji">
-                  {result.emoji}
-                </div>
-
-                <div className="names">
-                  {name1.trim()} ❤️{" "}
-                  {name2.trim()}
-                </div>
-
-                <div
-                  className="percentage"
-                  aria-label={`Love match ${result.percent} percent`}
-                >
-                  {result.percent}%
-                </div>
-
-                <div className="match-label">
-                  Love Match
-                </div>
-
-                <div className="message">
-                  {result.message}
-                </div>
-
-                <div className="result-actions">
-                  <button
-                    type="button"
-                    className="action share"
-                    onClick={
-                      shareResult
+                  <div
+                    className="share-status"
+                    aria-live="polite"
+                  >
+                    {
+                      shareStatus
                     }
-                  >
-                    📤 Share Result
-                  </button>
-
-                  <button
-                    type="button"
-                    className="action again"
-                    onClick={reset}
-                  >
-                    🔄 Try Again
-                  </button>
-                </div>
-
-                <div
-                  className="share-status"
-                  aria-live="polite"
-                >
-                  {shareStatus}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
         </section>
 
         <section className="info-card">
           <h2>
-            How it works
+            Love Calculator for Everyone
           </h2>
 
           <p>
-            Enter both names, choose the
-            gender for each person, and
-            start the fun love match. The
-            result is generated instantly
-            in your browser.
+            This free Love Calculator
+            can be used with almost any
+            type of personal connection.
+            Choose whether you are
+            calculating for a girlfriend,
+            boyfriend, crush, ex,
+            husband, wife, friend,
+            best friend, brother, sister,
+            mother, or father. Enter the
+            two names and get a fun
+            percentage-based result.
           </p>
 
           <div className="steps">
+            <div className="step">
+              <div className="step-icon">
+                👥
+              </div>
+
+              <div>
+                <div className="step-title">
+                  Choose a connection
+                </div>
+
+                <div className="step-text">
+                  Pick girlfriend,
+                  crush, friend,
+                  family, or another
+                  option.
+                </div>
+              </div>
+            </div>
+
             <div className="step">
               <div className="step-icon">
                 ✍️
@@ -1558,24 +2150,9 @@ export default function LoveCalculatorClient() {
                 </div>
 
                 <div className="step-text">
-                  Add both names.
-                </div>
-              </div>
-            </div>
-
-            <div className="step">
-              <div className="step-icon">
-                ❤️
-              </div>
-
-              <div>
-                <div className="step-title">
-                  Heart check
-                </div>
-
-                <div className="step-text">
-                  Watch the short
-                  heartbeat animation.
+                  Add both names and
+                  select the gender
+                  options.
                 </div>
               </div>
             </div>
@@ -1587,12 +2164,12 @@ export default function LoveCalculatorClient() {
 
               <div>
                 <div className="step-title">
-                  See your match
+                  See your result
                 </div>
 
                 <div className="step-text">
-                  Get your fun
-                  percentage.
+                  Get a fun percentage
+                  and share the result.
                 </div>
               </div>
             </div>
@@ -1601,9 +2178,12 @@ export default function LoveCalculatorClient() {
           <p className="disclaimer">
             This Love Calculator is
             designed for entertainment.
-            A percentage cannot
-            scientifically measure
-            real-world love or
+            The percentage is generated
+            from the entered names and
+            selected inputs and cannot
+            scientifically measure real
+            love, family love,
+            friendship, or relationship
             compatibility.
           </p>
         </section>
