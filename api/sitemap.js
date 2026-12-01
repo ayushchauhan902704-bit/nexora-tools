@@ -7,6 +7,7 @@ export default function handler(req, res) {
     { loc: `${baseUrl}/tools`, priority: '0.9', changefreq: 'weekly' },
 
     { loc: `${baseUrl}/age-calculator`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/age-calculator/hinglish`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/ai-text-humanizer`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/background-remover`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/bmi-calculator`, priority: '0.8', changefreq: 'weekly' },
@@ -19,6 +20,7 @@ export default function handler(req, res) {
     { loc: `${baseUrl}/discount-calculator`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/handwriting-to-text`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/image-dpi-changer`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${baseUrl}/image-dpi-changer/hinglish`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/image-to-text`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/internet-speed-test`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/invoice-generator`, priority: '0.8', changefreq: 'weekly' },
