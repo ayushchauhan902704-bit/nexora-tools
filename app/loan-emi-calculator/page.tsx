@@ -3,6 +3,7 @@ import LoanEMIClient from "./LoanEMIClient";
 
 const SITE_URL = "https://thenexoratools.com";
 const PAGE_URL = `${SITE_URL}/loan-emi-calculator`;
+const HINGLISH_URL = `${SITE_URL}/loan-emi-calculator/hinglish`;
 const SITE_NAME = "Thenexora Tools";
 
 const faqItems = [
@@ -128,6 +129,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: PAGE_URL,
+    languages: {
+      en: PAGE_URL,
+      "hi-Latn": HINGLISH_URL,
+      "x-default": PAGE_URL,
+    },
   },
   robots: {
     index: true,
@@ -287,6 +293,35 @@ export default function Page() {
   return (
     <>
       <LoanEMIClient />
+
+      {/* HINGLISH VERSION LINK */}
+      <section
+        style={{
+          maxWidth: 900,
+          width: "min(900px, calc(100% - 22px))",
+          margin: "0 auto",
+          padding: "0 0 12px",
+        }}
+      >
+        <a
+          href="/loan-emi-calculator/hinglish"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            minHeight: 34,
+            padding: "0 12px",
+            borderRadius: 9,
+            background: "#f5f3ff",
+            border: "1px solid #e8e4ff",
+            color: "#5c4bdd",
+            textDecoration: "none",
+            fontSize: 9,
+            fontWeight: 850,
+          }}
+        >
+          🇮🇳 Loan EMI Calculator Hinglish Version →
+        </a>
+      </section>
 
       {/* SEO CONTENT */}
       <section
@@ -526,11 +561,36 @@ export default function Page() {
       </section>
 
       {/* STRUCTURED DATA */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(financePageSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webApplicationSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(howToSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(financePageSchema),
+        }}
+      />
     </>
   );
 }
