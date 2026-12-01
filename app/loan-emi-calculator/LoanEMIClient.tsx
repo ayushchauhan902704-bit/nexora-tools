@@ -2693,6 +2693,16 @@ export default function LoanEMIClient() {
             >
               All Tools
             </a>
+
+            {/* HINGLISH VERSION */}
+            <a
+              href="/loan-emi-calculator/hinglish"
+              style={
+                styles.relatedLink
+              }
+            >
+              Loan EMI Calculator in Hinglish
+            </a>
           </div>
         </section>
       </div>
