@@ -350,6 +350,18 @@ export default function RootLayout({
               >
                 Disclaimer
               </a>
+
+              <span style={{ color: "#cbd5e1" }}>•</span>
+
+              <a
+                href="/tools"
+                style={{
+                  color: "#0f172a",
+                  textDecoration: "none",
+                }}
+              >
+                All Tools
+              </a>
             </div>
 
             <div
