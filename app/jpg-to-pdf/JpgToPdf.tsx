@@ -524,7 +524,7 @@ export default function JpgToPdf() {
                 letterSpacing: -0.8,
               }}
             >
-              JPG to PDF Converter
+              JPG to PDF Converter Online
             </h1>
 
             <p
@@ -535,8 +535,8 @@ export default function JpgToPdf() {
                 color: "#706b77",
               }}
             >
-              Combine up to 50 images into one PDF.
-              Free, private and watermark-free.
+              Convert JPG to PDF free, combine up to 50 images,
+              and create a clean PDF without a watermark.
             </p>
           </div>
 
@@ -993,12 +993,11 @@ export default function JpgToPdf() {
               fontSize: 9.5,
             }}
           >
-            Browser-based processing • No
-            watermark • No registration
+            Browser-based processing • No watermark • No registration
           </div>
         </section>
 
-        {/* ABOUT */}
+        {/* SEO INTRO */}
 
         <section
           style={{
@@ -1013,21 +1012,38 @@ export default function JpgToPdf() {
               fontWeight: 950,
             }}
           >
-            JPG to PDF Converter
+            JPG to PDF Converter Online
           </h2>
 
           <p
             style={{
-              margin: "7px 0 0",
+              margin: "8px 0 0",
               color: "#706b77",
               fontSize: 10.5,
-              lineHeight: 1.7,
+              lineHeight: 1.75,
             }}
           >
-            Convert JPG, JPEG, PNG and WEBP images
-            into a single PDF directly in your
-            browser. Combine up to 50 images and
-            choose A4, US Letter or Fit Image.
+            Convert JPG to PDF online with NEXORA's free image
+            to PDF converter. You can turn JPG, JPEG, PNG and
+            WEBP images into a single PDF file directly from your
+            browser. Add up to 50 images, arrange them in the
+            order you want, choose A4, US Letter or Fit Image,
+            preview the result and download your PDF.
+          </p>
+
+          <p
+            style={{
+              margin: "8px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.75,
+            }}
+          >
+            This tool is useful when you need to convert photos
+            to PDF, combine multiple pictures into one PDF,
+            create a printable document from images, or turn
+            JPG files into a PDF without installing desktop
+            software.
           </p>
 
           <div
@@ -1040,10 +1056,22 @@ export default function JpgToPdf() {
             }}
           >
             {[
-              ["50 Images", "Combine multiple images"],
-              ["No Watermark", "Clean PDF output"],
-              ["A4 & Letter", "Print-friendly sizes"],
-              ["Fit Image", "Keep original ratio"],
+              [
+                "JPG to PDF",
+                "Convert JPG and JPEG photos into PDF.",
+              ],
+              [
+                "Images to PDF",
+                "Combine multiple images into one file.",
+              ],
+              [
+                "50 Images",
+                "Add up to 50 supported images.",
+              ],
+              [
+                "No Watermark",
+                "Clean PDF output without an intentional NEXORA watermark.",
+              ],
             ].map(([title, text]) => (
               <div
                 key={title}
@@ -1071,6 +1099,170 @@ export default function JpgToPdf() {
                     marginTop: 2,
                     fontSize: 9.5,
                     color: "#85808a",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {text}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SEARCH INTENT / USE CASES */}
+
+        <section
+          style={{
+            ...card,
+            marginTop: 12,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 15,
+              fontWeight: 950,
+            }}
+          >
+            What Can You Convert to PDF?
+          </h2>
+
+          <p
+            style={{
+              margin: "7px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.7,
+            }}
+          >
+            The converter supports common image-to-PDF tasks
+            without requiring an account or desktop application.
+          </p>
+
+          <ul
+            style={{
+              margin:
+                "8px 0 0",
+              paddingLeft: 19,
+              color: "#625c67",
+              fontSize: 10.5,
+              lineHeight: 1.85,
+            }}
+          >
+            <li>Convert JPG to PDF online.</li>
+            <li>Convert JPEG to PDF.</li>
+            <li>Convert PNG to PDF.</li>
+            <li>Convert WEBP images to PDF.</li>
+            <li>Convert photos to PDF.</li>
+            <li>Convert multiple JPG images to one PDF.</li>
+            <li>Combine pictures into a single PDF.</li>
+            <li>Create a PDF from scanned images.</li>
+            <li>Create a printable PDF from photos.</li>
+            <li>Make a PDF from multiple image files.</li>
+          </ul>
+        </section>
+
+        {/* ABOUT */}
+
+        <section
+          style={{
+            ...card,
+            marginTop: 12,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 15,
+              fontWeight: 950,
+            }}
+          >
+            JPG to PDF Converter Features
+          </h2>
+
+          <p
+            style={{
+              margin: "7px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.7,
+            }}
+          >
+            NEXORA's JPG to PDF converter is designed for
+            straightforward image-to-PDF conversion on phones,
+            tablets and desktop browsers.
+          </p>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns:
+                "1fr 1fr",
+              gap: 7,
+              marginTop: 10,
+            }}
+          >
+            {[
+              [
+                "Up to 50 Images",
+                "Combine multiple supported images into one PDF.",
+              ],
+              [
+                "A4 PDF",
+                "Create a standard A4 document for printing.",
+              ],
+              [
+                "US Letter",
+                "Use the common US Letter page format.",
+              ],
+              [
+                "Fit Image",
+                "Preserve the image ratio with a custom page size.",
+              ],
+              [
+                "Preview PDF",
+                "Check the generated PDF before saving it.",
+              ],
+              [
+                "Browser Processing",
+                "Images are processed in the browser for this conversion.",
+              ],
+              [
+                "No Registration",
+                "Use the converter without creating an account.",
+              ],
+              [
+                "No Intentional Watermark",
+                "The generated PDF does not intentionally include a NEXORA watermark.",
+              ],
+            ].map(([title, text]) => (
+              <div
+                key={title}
+                style={{
+                  padding: 9,
+                  borderRadius: 9,
+                  background:
+                    "#faf9fc",
+                  border:
+                    "1px solid #eeeaf1",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: 900,
+                    color: purple,
+                  }}
+                >
+                  {title}
+                </div>
+
+                <div
+                  style={{
+                    marginTop: 2,
+                    fontSize: 9.5,
+                    color: "#85808a",
+                    lineHeight: 1.5,
                   }}
                 >
                   {text}
@@ -1095,7 +1287,7 @@ export default function JpgToPdf() {
               fontWeight: 950,
             }}
           >
-            How to Convert JPG to PDF
+            How to Convert JPG to PDF Online
           </h2>
 
           <ol
@@ -1105,25 +1297,297 @@ export default function JpgToPdf() {
               paddingLeft: 19,
               color: "#625c67",
               fontSize: 10.5,
-              lineHeight: 1.8,
+              lineHeight: 1.85,
             }}
           >
             <li>
-              Select or drag your images.
+              Tap <b>Choose Images</b> or drag your JPG,
+              JPEG, PNG or WEBP files into the upload area.
             </li>
 
             <li>
-              Choose A4, US Letter or Fit Image.
+              Add multiple images if you want them in the
+              same PDF.
             </li>
 
             <li>
-              Select <b>Preview PDF</b>.
+              Choose <b>A4</b>, <b>US Letter</b> or{" "}
+              <b>Fit Image</b>.
             </li>
 
             <li>
-              Check the preview and download.
+              Select <b>Preview PDF</b> to create the PDF.
+            </li>
+
+            <li>
+              Check the preview and select{" "}
+              <b>Download PDF</b>.
             </li>
           </ol>
+
+          <p
+            style={{
+              margin: "9px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.7,
+            }}
+          >
+            The image order is used as the page order in the
+            generated PDF. Each selected image becomes a page
+            in the final document.
+          </p>
+        </section>
+
+        {/* JPG TO PDF FOR DIFFERENT NEEDS */}
+
+        <section
+          style={{
+            ...card,
+            marginTop: 12,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 15,
+              fontWeight: 950,
+            }}
+          >
+            Convert Photos and Images to PDF
+          </h2>
+
+          <p
+            style={{
+              margin: "7px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.75,
+            }}
+          >
+            You can use the same converter for different
+            image-to-PDF requirements. For example, multiple
+            photos can be combined into one PDF, scanned images
+            can be collected into a document, and JPG files can
+            be converted into a format that is easier to print
+            or share.
+          </p>
+
+          <div
+            style={{
+              marginTop: 10,
+              display: "grid",
+              gap: 7,
+            }}
+          >
+            {[
+              [
+                "JPG to PDF for printing",
+                "Choose A4 or US Letter when you need a standard document page.",
+              ],
+              [
+                "Multiple JPG to one PDF",
+                "Select several images and create one PDF instead of separate files.",
+              ],
+              [
+                "Photo to PDF",
+                "Turn photos from your phone into a single shareable PDF.",
+              ],
+              [
+                "Image to PDF for documents",
+                "Combine scanned or photographed pages into one PDF file.",
+              ],
+            ].map(([title, text]) => (
+              <div
+                key={title}
+                style={{
+                  padding: 10,
+                  borderRadius: 9,
+                  background:
+                    "#faf9fc",
+                  border:
+                    "1px solid #eeeaf1",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: 900,
+                    color: "#28232d",
+                  }}
+                >
+                  {title}
+                </div>
+
+                <div
+                  style={{
+                    marginTop: 3,
+                    fontSize: 9.5,
+                    color: "#85808a",
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {text}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* JPG PDF DIFFERENCE */}
+
+        <section
+          style={{
+            ...card,
+            marginTop: 12,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 15,
+              fontWeight: 950,
+            }}
+          >
+            JPG vs PDF: Why Convert an Image to PDF?
+          </h2>
+
+          <p
+            style={{
+              margin: "7px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.75,
+            }}
+          >
+            JPG is an image format, while PDF is a document
+            format that can contain one or many pages. Converting
+            several JPG images to PDF can make it easier to keep
+            related pages together, print them as a document, or
+            share them as one file.
+          </p>
+
+          <p
+            style={{
+              margin: "8px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.75,
+            }}
+          >
+            If you have several photos or scanned pages, putting
+            them into one PDF can also reduce the need to send
+            many separate image files.
+          </p>
+        </section>
+
+        {/* PAGE SIZE */}
+
+        <section
+          style={{
+            ...card,
+            marginTop: 12,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 15,
+              fontWeight: 950,
+            }}
+          >
+            A4, US Letter or Fit Image PDF
+          </h2>
+
+          <div
+            style={{
+              marginTop: 9,
+              overflowX: "auto",
+            }}
+          >
+            <table
+              style={{
+                width: "100%",
+                borderCollapse:
+                  "collapse",
+                fontSize: 10,
+              }}
+            >
+              <thead>
+                <tr>
+                  <th
+                    style={{
+                      textAlign: "left",
+                      padding: 8,
+                      border:
+                        "1px solid #eeeaf1",
+                      background:
+                        "#faf9fc",
+                    }}
+                  >
+                    Option
+                  </th>
+
+                  <th
+                    style={{
+                      textAlign: "left",
+                      padding: 8,
+                      border:
+                        "1px solid #eeeaf1",
+                      background:
+                        "#faf9fc",
+                    }}
+                  >
+                    Best for
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {[
+                  [
+                    "A4",
+                    "Documents, printing, applications and general PDF use",
+                  ],
+                  [
+                    "US Letter",
+                    "US documents and workflows that use Letter paper",
+                  ],
+                  [
+                    "Fit Image",
+                    "Keeping the image ratio with a page sized to the image",
+                  ],
+                ].map(([option, use]) => (
+                  <tr key={option}>
+                    <td
+                      style={{
+                        padding: 8,
+                        border:
+                          "1px solid #eeeaf1",
+                        fontWeight: 900,
+                        whiteSpace:
+                          "nowrap",
+                      }}
+                    >
+                      {option}
+                    </td>
+
+                    <td
+                      style={{
+                        padding: 8,
+                        border:
+                          "1px solid #eeeaf1",
+                        color:
+                          "#706b77",
+                      }}
+                    >
+                      {use}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* FAQ */}
@@ -1141,30 +1605,86 @@ export default function JpgToPdf() {
               fontWeight: 950,
             }}
           >
-            JPG to PDF FAQ
+            JPG to PDF Frequently Asked Questions
           </h2>
 
           <div style={{ marginTop: 9 }}>
             {[
               [
                 "How do I convert JPG to PDF?",
-                "Select your images, choose a page size, preview the PDF and download it.",
+                "Select your JPG or other supported image files, choose A4, US Letter or Fit Image, select Preview PDF, and then download the generated PDF.",
               ],
               [
-                "Can I convert multiple JPG images?",
-                "Yes. You can combine up to 50 supported images into one PDF.",
+                "Can I convert JPG to PDF online for free?",
+                "Yes. NEXORA's JPG to PDF converter is available to use for free without registration.",
               ],
               [
-                "Is it free?",
-                "Yes. The converter can be used free without registration.",
+                "Can I convert multiple JPG images into one PDF?",
+                "Yes. You can select up to 50 supported images and combine them into a single PDF. Each selected image becomes a page.",
               ],
               [
-                "Can I use A4 or US Letter?",
-                "Yes. A4, US Letter and Fit Image are available.",
+                "Can I convert photos to PDF?",
+                "Yes. Upload your photos as supported image files and combine them into one PDF.",
               ],
               [
-                "Does it add a watermark?",
-                "No NEXORA watermark is added to the generated PDF.",
+                "Can I convert PNG to PDF?",
+                "Yes. PNG images are supported and can be included in the generated PDF.",
+              ],
+              [
+                "Can I convert WEBP to PDF?",
+                "Yes. WEBP images are supported by the converter and can be added to the PDF.",
+              ],
+              [
+                "Can I convert JPEG to PDF?",
+                "Yes. JPEG and JPG files are supported.",
+              ],
+              [
+                "Can I make a PDF from multiple pictures?",
+                "Yes. Select multiple supported pictures and the converter will place them into one PDF in the selected order.",
+              ],
+              [
+                "How many images can I convert at once?",
+                "You can add up to 50 images to one PDF.",
+              ],
+              [
+                "Can I create an A4 PDF from JPG images?",
+                "Yes. Select A4 as the PDF page size before creating the PDF.",
+              ],
+              [
+                "Can I create a US Letter PDF?",
+                "Yes. Select US Letter from the PDF Page Size menu.",
+              ],
+              [
+                "What is Fit Image mode?",
+                "Fit Image creates a page based on the image dimensions and preserves the image ratio without the standard A4 or Letter page margins.",
+              ],
+              [
+                "Does JPG to PDF reduce image quality?",
+                "The converter prepares images for PDF creation and uses JPEG compression during processing. The resulting PDF is designed for practical sharing and printing rather than preserving every original image byte.",
+              ],
+              [
+                "Does the PDF have a watermark?",
+                "No intentional NEXORA watermark is added to the generated PDF.",
+              ],
+              [
+                "Do I need to install software?",
+                "No. The converter works in a modern web browser, so you can use it without installing a desktop PDF converter.",
+              ],
+              [
+                "Can I use the JPG to PDF converter on iPhone?",
+                "Yes. The tool is designed to work in modern mobile browsers, including supported browsers on iPhone and Android devices.",
+              ],
+              [
+                "Can I use this tool on Android?",
+                "Yes. You can use the converter from a supported Android mobile browser.",
+              ],
+              [
+                "Is registration required?",
+                "No. The converter does not require an account or registration to create a PDF.",
+              ],
+              [
+                "Are my images processed in the browser?",
+                "Yes. The image preparation and PDF creation are performed in the browser for this tool. The tool does not require uploading your images to NEXORA's own server for the conversion.",
               ],
             ].map(([question, answer]) => (
               <details
@@ -1192,7 +1712,7 @@ export default function JpgToPdf() {
                     margin:
                       "6px 0 1px",
                     fontSize: 10,
-                    lineHeight: 1.6,
+                    lineHeight: 1.65,
                     color: "#77717c",
                   }}
                 >
@@ -1218,8 +1738,20 @@ export default function JpgToPdf() {
               fontWeight: 950,
             }}
           >
-            Related Tools
+            Related PDF & Image Tools
           </h2>
+
+          <p
+            style={{
+              margin: "7px 0 0",
+              color: "#706b77",
+              fontSize: 10.5,
+              lineHeight: 1.6,
+            }}
+          >
+            Explore other NEXORA tools for working with images
+            and PDF files.
+          </p>
 
           <div
             style={{
@@ -1280,10 +1812,27 @@ export default function JpgToPdf() {
                 fontWeight: 900,
               }}
             >
-              All Tools
+              All NEXORA Tools
             </a>
           </div>
         </section>
+
+        {/* SEO FOOTNOTE */}
+
+        <div
+          style={{
+            textAlign: "center",
+            marginTop: 15,
+            padding: "0 8px",
+            color: "#9a959e",
+            fontSize: 9.5,
+            lineHeight: 1.6,
+          }}
+        >
+          Free JPG to PDF converter • JPG, JPEG, PNG and WEBP
+          support • Up to 50 images • A4, US Letter and Fit Image
+          • Browser-based processing
+        </div>
       </div>
     </div>
   );
