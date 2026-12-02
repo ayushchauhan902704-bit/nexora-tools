@@ -4,7 +4,6 @@ export default function handler(req, res) {
 
   const pages = [
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
-    { loc: `${baseUrl}/tools`, priority: '0.9', changefreq: 'weekly' },
 
     { loc: `${baseUrl}/age-calculator`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/age-calculator/hinglish`, priority: '0.8', changefreq: 'weekly' },
