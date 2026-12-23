@@ -25,4 +25,4 @@ export const FAVICONS: Record<string, string> = {
   "/tip-calculator": "/tip-calculator.jpg",
 };
 
-export const DEFAULT_FAVICON = "/icon-192.jpg";
+export const DEFAULT_FAVICON = "/icon-192.PNG";
