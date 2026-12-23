@@ -160,93 +160,98 @@ export default function PdfToWordPage() {
     ],
   };
 
+  const h2Style: React.CSSProperties = { margin: "21px 0 8px", color: "#28223c", fontSize: 15, lineHeight: 1.4, fontWeight: 900 };
+  const pStyle: React.CSSProperties = { margin: "0 0 10px", color: "#6f6a7e", fontSize: 11, lineHeight: 1.85 };
+  const listStyle: React.CSSProperties = { margin: "8px 0 12px", paddingLeft: 21, color: "#6f6a7e", fontSize: 11, lineHeight: 1.85 };
+  const liStyle: React.CSSProperties = { margin: "5px 0", paddingLeft: 2, color: "#6f6a7e", fontSize: 11, lineHeight: 1.85 };
+
   return (
     <>
       <PdfToWordClient />
 
-      <section className="seo-content">
-        <div className="seo-inner">
-          <article className="seo-card">
-            <h2>Free PDF to Word Converter Online</h2>
-            <p>
+      <section style={{ padding: "0 0 45px", color: "#514c61", fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" }}>
+        <div style={{ width: "min(790px, calc(100% - 28px))", margin: "0 auto" }}>
+          <article style={{ padding: 21, border: "1px solid #eae5f7", borderRadius: 19, background: "#fff", boxShadow: "0 12px 38px rgba(78, 55, 145, 0.045)" }}>
+            <h2 style={{ margin: "0 0 8px", color: "#28223c", fontSize: 15, lineHeight: 1.4, fontWeight: 900 }}>Free PDF to Word Converter Online</h2>
+            <p style={pStyle}>
               Need to edit text from a PDF document? The NEXORA PDF to Word
               Converter helps you extract text from PDF files and create an
               editable Microsoft Word document. Select a PDF, let the tool
               process its pages, and download the result as a DOCX file.
             </p>
-            <p>
+            <p style={pStyle}>
               You can also use the tool to recognize text in scanned PDF pages
               and supported image files. It includes OCR (Optical Character
               Recognition), which helps turn printed text in document images
               into editable text.
             </p>
 
-            <h2>Convert Regular and Scanned PDFs to Word</h2>
-            <p>
+            <h2 style={h2Style}>Convert Regular and Scanned PDFs to Word</h2>
+            <p style={pStyle}>
               Not all PDF documents store text in the same way. A regular
               digital PDF often contains selectable text that can be extracted
               directly. A scanned PDF usually contains pictures of document
               pages, so its text needs to be recognized using OCR.
             </p>
-            <p>
+            <p style={pStyle}>
               NEXORA checks PDF pages and extracts available text. When a page
               does not contain usable text, the tool can render that page and
               use OCR to recognize printed content. This makes it useful for
               many scanned documents, forms, notes and paper records.
             </p>
 
-            <h2>Image to Word Converter with OCR</h2>
-            <p>
+            <h2 style={h2Style}>Image to Word Converter with OCR</h2>
+            <p style={pStyle}>
               You can also select a JPG, JPEG, PNG or WebP image. The OCR
               engine analyzes the image and extracts recognizable printed
               text. After processing, copy the result or download it as an
               editable Word document.
             </p>
-            <p>
+            <p style={pStyle}>
               This can be helpful when you have a photograph of a printed
               document, a scanned page saved as an image, or text that you want
               to reuse in a document.
             </p>
 
-            <h2>How to Convert PDF to Word</h2>
-            <ol>
-              <li>
-                <strong>Select your file:</strong> Choose a PDF, JPG, JPEG, PNG
+            <h2 style={h2Style}>How to Convert PDF to Word</h2>
+            <ol style={listStyle}>
+              <li style={liStyle}>
+                <strong style={{ color: "#454057" }}>Select your file:</strong> Choose a PDF, JPG, JPEG, PNG
                 or WebP file from your device.
               </li>
-              <li>
-                <strong>Choose an OCR language:</strong> Select English, Hindi
+              <li style={liStyle}>
+                <strong style={{ color: "#454057" }}>Choose an OCR language:</strong> Select English, Hindi
                 or English + Hindi for scanned pages and images.
               </li>
-              <li>
-                <strong>Wait for processing:</strong> The tool extracts
+              <li style={liStyle}>
+                <strong style={{ color: "#454057" }}>Wait for processing:</strong> The tool extracts
                 selectable PDF text and uses OCR when required.
               </li>
-              <li>
-                <strong>Check the preview:</strong> Review the extracted text
+              <li style={liStyle}>
+                <strong style={{ color: "#454057" }}>Check the preview:</strong> Review the extracted text
                 before downloading.
               </li>
-              <li>
-                <strong>Download or copy:</strong> Save the result as a DOCX
+              <li style={liStyle}>
+                <strong style={{ color: "#454057" }}>Download or copy:</strong> Save the result as a DOCX
                 Word document or TXT file, or copy the text.
               </li>
             </ol>
 
-            <h2>Features of the NEXORA PDF to Word Tool</h2>
-            <ul>
-              <li>Extract text from regular digital PDF documents.</li>
-              <li>Recognize printed text in scanned PDF pages using OCR.</li>
-              <li>Extract text from JPG, JPEG, PNG and WebP images.</li>
-              <li>English, Hindi and English + Hindi OCR language choices.</li>
-              <li>Create editable DOCX Word documents.</li>
-              <li>Copy extracted text or download it as a TXT file.</li>
-              <li>Process multi-page PDF documents sequentially.</li>
-              <li>Preview extracted text and selected scanned page images.</li>
-              <li>No account, registration or watermark required.</li>
+            <h2 style={h2Style}>Features of the NEXORA PDF to Word Tool</h2>
+            <ul style={listStyle}>
+              <li style={liStyle}>Extract text from regular digital PDF documents.</li>
+              <li style={liStyle}>Recognize printed text in scanned PDF pages using OCR.</li>
+              <li style={liStyle}>Extract text from JPG, JPEG, PNG and WebP images.</li>
+              <li style={liStyle}>English, Hindi and English + Hindi OCR language choices.</li>
+              <li style={liStyle}>Create editable DOCX Word documents.</li>
+              <li style={liStyle}>Copy extracted text or download it as a TXT file.</li>
+              <li style={liStyle}>Process multi-page PDF documents sequentially.</li>
+              <li style={liStyle}>Preview extracted text and selected scanned page images.</li>
+              <li style={liStyle}>No account, registration or watermark required.</li>
             </ul>
 
-            <h2>Is This PDF to Word Converter Private?</h2>
-            <p>
+            <h2 style={h2Style}>Is This PDF to Word Converter Private?</h2>
+            <p style={pStyle}>
               Document processing takes place in your browser. Your selected
               PDF or image is not sent to a NEXORA conversion server. The tool
               loads its processing libraries and OCR language data from public
@@ -254,139 +259,49 @@ export default function PdfToWordPage() {
               connection to load these resources.
             </p>
 
-            <h2>Does PDF to Word Preserve Original Formatting?</h2>
-            <p>
+            <h2 style={h2Style}>Does PDF to Word Preserve Original Formatting?</h2>
+            <p style={pStyle}>
               The main purpose of this tool is to extract editable text. The
               resulting DOCX includes extracted text and page separation, but
               it may not reproduce the original PDF layout exactly. Complex
               tables, multiple columns, graphics, signatures, special fonts
               and detailed formatting may need manual adjustment in Word.
             </p>
-            <p>
+            <p style={pStyle}>
               OCR is designed to recognize printed text, not to guarantee
               accurate transcription of handwriting. Always review important
               extracted information before using or sharing the converted
               document.
             </p>
 
-            <h2>Frequently Asked Questions</h2>
-            <div className="faq-list">
+            <h2 style={h2Style}>Frequently Asked Questions</h2>
+            <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
               {faqItems.map((item) => (
-                <details key={item.question} className="faq-item">
-                  <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
+                <details key={item.question} style={{ padding: "12px 13px", border: "1px solid #ece7f7", borderRadius: 11, background: "#fbfaff" }}>
+                  <summary style={{ color: "#494064", cursor: "pointer", fontSize: 11, lineHeight: 1.6, fontWeight: 850 }}>{item.question}</summary>
+                  <p style={{ margin: "9px 0 0", color: "#777187", fontSize: 10.5, lineHeight: 1.75 }}>{item.answer}</p>
                 </details>
               ))}
             </div>
 
-            <h2>More Free Online Tools</h2>
-            <p>
+            <h2 style={h2Style}>More Free Online Tools</h2>
+            <p style={pStyle}>
               Explore other NEXORA tools for everyday document and image
               tasks:
             </p>
-            <ul>
-              <li>
-                <a href="/jpg-to-pdf">JPG to PDF Converter</a> – turn supported
+            <ul style={listStyle}>
+              <li style={liStyle}>
+                <a href="/jpg-to-pdf" style={{ color: "#7153ce", fontWeight: 800, textDecoration: "none" }}>JPG to PDF Converter</a> – turn supported
                 images into PDF documents.
               </li>
-              <li>
-                <a href="/compress-image">Compress Image</a> – reduce image
+              <li style={liStyle}>
+                <a href="/compress-image" style={{ color: "#7153ce", fontWeight: 800, textDecoration: "none" }}>Compress Image</a> – reduce image
                 file size for easier sharing and storage.
               </li>
             </ul>
           </article>
         </div>
       </section>
-
-      <style jsx>{`
-        .seo-content {
-          padding: 0 0 45px;
-          color: #514c61;
-          font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-        }
-        .seo-inner {
-          width: min(790px, calc(100% - 28px));
-          margin: 0 auto;
-        }
-        .seo-card {
-          padding: 21px;
-          border: 1px solid #eae5f7;
-          border-radius: 19px;
-          background: #fff;
-          box-shadow: 0 12px 38px rgba(78, 55, 145, 0.045);
-        }
-        .seo-card h2 {
-          margin: 21px 0 8px;
-          color: #28223c;
-          font-size: 15px;
-          line-height: 1.4;
-          font-weight: 900;
-        }
-        .seo-card h2:first-child {
-          margin-top: 0;
-        }
-        .seo-card p,
-        .seo-card li {
-          color: #6f6a7e;
-          font-size: 11px;
-          line-height: 1.85;
-        }
-        .seo-card p {
-          margin: 0 0 10px;
-        }
-        .seo-card ol,
-        .seo-card ul {
-          margin: 8px 0 12px;
-          padding-left: 21px;
-        }
-        .seo-card li {
-          margin: 5px 0;
-          padding-left: 2px;
-        }
-        .seo-card strong {
-          color: #454057;
-        }
-        .seo-card a {
-          color: #7153ce;
-          font-weight: 800;
-          text-decoration: none;
-        }
-        .seo-card a:hover {
-          text-decoration: underline;
-        }
-        .faq-list {
-          display: grid;
-          gap: 8px;
-          margin-top: 10px;
-        }
-        .faq-item {
-          padding: 12px 13px;
-          border: 1px solid #ece7f7;
-          border-radius: 11px;
-          background: #fbfaff;
-        }
-        .faq-item summary {
-          color: #494064;
-          cursor: pointer;
-          font-size: 11px;
-          line-height: 1.6;
-          font-weight: 850;
-        }
-        .faq-item p {
-          margin: 9px 0 0;
-          color: #777187;
-          font-size: 10.5px;
-          line-height: 1.75;
-        }
-        @media (max-width: 520px) {
-          .seo-card {
-            padding: 15px;
-          }
-          .seo-card h2 {
-            font-size: 14px;
-          }
-        }
-      `}</style>
 
       <script
         type="application/ld+json"
