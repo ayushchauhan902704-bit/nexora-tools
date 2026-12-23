@@ -1,8 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 
-declare global { interface Window { pdfjsLib?: any; JSZip?: any; } }
-
 type Img = { url: string; name: string };
 
 export default function Page() {
@@ -18,7 +16,8 @@ export default function Page() {
       const s = document.createElement("script"); s.src = src; s.onload = () => res(); document.head.appendChild(s);
     });
     load("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(() => {
-      if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const w = window as any;
+      if (w.pdfjsLib) w.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     });
     load("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
   }, []);
@@ -39,11 +38,12 @@ export default function Page() {
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
     if (file.type !== "application/pdf") { alert("PDF select karo!"); return; }
-    if (!window.pdfjsLib) { alert("Library load ho rahi hai, 2 sec baad try karo"); return; }
+    const w = window as any;
+    if (!w.pdfjsLib) { alert("Library load ho rahi hai, 2 sec baad try karo"); return; }
     setLoading(true); setImages([]); setStatus("Converting...");
     try {
       const buf = await file.arrayBuffer();
-      const pdf = await window.pdfjsLib.getDocument(new Uint8Array(buf)).promise;
+      const pdf = await w.pdfjsLib.getDocument(new Uint8Array(buf)).promise;
       setStatus(`PDF Loaded: ${pdf.numPages} pages - Converting to HD JPG...`);
       const out: Img[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
@@ -62,9 +62,10 @@ export default function Page() {
   };
 
   const downloadAll = async () => {
-    if (images.length === 0 || !window.JSZip) return;
+    const w = window as any;
+    if (images.length === 0 || !w.JSZip) return;
     setStatus("Making ZIP... Please wait");
-    const zip = new window.JSZip();
+    const zip = new w.JSZip();
     images.forEach(o => zip.file(o.name, o.url.split(",")[1], { base64: true }));
     const blob = await zip.generateAsync({ type: "blob" });
     const url = URL.createObjectURL(blob);
