@@ -151,6 +151,13 @@ export default function RootLayout({
       function updateFavicon() {
         const faviconPath = getFaviconPath();
 
+        // Purane saare icon ko bhi badal do, taaki browser purana N wala na pakde
+        const allLinks = document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']");
+        allLinks.forEach((l) => {
+          l.setAttribute("href", faviconPath);
+          l.setAttribute("type", "image/jpeg");
+        });
+
         let link = document.querySelector(
           'link[data-nexora-dynamic-favicon]'
         );
@@ -279,7 +286,7 @@ export default function RootLayout({
               >
                 Ayush Chauhan
               </span>{" "}
-              • Dehradun, Uttarakhand, India
+              - Dehradun, Uttarakhand, India
             </div>
 
             <div
