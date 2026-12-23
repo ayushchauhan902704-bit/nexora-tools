@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 
-declare global { interface Window { pdfjsLib: any; JSZip: any; } }
+declare global { interface Window { pdfjsLib?: any; JSZip?: any; } }
 
 type Img = { url: string; name: string };
 
