@@ -72,8 +72,8 @@ export const metadata: Metadata = {
   themeColor: "#0a0a0f",
 
   icons: {
-    icon: "/icon-192.jpg",
-    apple: "/icon-512.jpg",
+    icon: "/icon-192.PNG",
+    apple: "/icon-512.PNG",
   },
 
   appleWebApp: {
