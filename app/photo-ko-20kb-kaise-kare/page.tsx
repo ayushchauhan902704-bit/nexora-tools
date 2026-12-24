@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CompressImageClient from "../compress-image-to-20kb-40kb-80kb-100kb-200kb-300kb-500kb/CompressImageClient";
+import CompressImageClient from "../compress-image/CompressImageClient";
 const SITE_URL = "https://thenexoratools.com";
 const PAGE_URL = `${SITE_URL}/photo-ko-20kb-kaise-kare`;
 export const metadata: Metadata = {
