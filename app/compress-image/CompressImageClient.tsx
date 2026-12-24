@@ -6,7 +6,6 @@ const MAX_FILE_SIZE = 25 * 1024 * 1024;
 const MIN_KB = 10;
 const MAX_KB = 1000;
 
-// Decimal KB - jaisa form me hota hai: 10 KB = 10,000 bytes
 function formatSize(bytes: number) {
   if (bytes >= 1_000_000) {
     return `${(bytes / 1_000_000).toFixed(2)} MB`;
@@ -21,12 +20,20 @@ function getBaseName(filename: string) {
   return filename.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9-_]/g, "-");
 }
 
-export default function CompressImageClient() {
+export default function CompressImageClient({
+  defaultKB = 20,
+  heading = "Image Compressor",
+  subHeading = "Compress JPG, PNG, and WebP images to your required file size.",
+}: {
+  defaultKB?: number;
+  heading?: string;
+  subHeading?: string;
+}) {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [compressedUrl, setCompressedUrl] = useState("");
-  const [target, setTarget] = useState(20);
-  const [customKB, setCustomKB] = useState("20");
+  const [target, setTarget] = useState(defaultKB);
+  const [customKB, setCustomKB] = useState(String(defaultKB));
   const [origSize, setOrigSize] = useState(0);
   const [newSize, setNewSize] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -36,6 +43,11 @@ export default function CompressImageClient() {
   const previewUrlRef = useRef("");
   const compressedUrlRef = useRef("");
   const compressedBlobRef = useRef<Blob | null>(null);
+
+  useEffect(() => {
+    setTarget(defaultKB);
+    setCustomKB(String(defaultKB));
+  }, [defaultKB]);
 
   useEffect(() => {
     return () => {
@@ -110,7 +122,6 @@ export default function CompressImageClient() {
     });
   };
 
-  // Ek scale pe best quality dhundho - jo target se neeche ho aur sabse badi ho
   const findBestAtScale = async (
     img: HTMLImageElement,
     scale: number,
@@ -138,7 +149,6 @@ export default function CompressImageClient() {
     return best;
   };
 
-  // MAIN ENGINE - EXACT KB
   const findBestBlob = async (
     img: HTMLImageElement,
     targetBytes: number
@@ -156,14 +166,12 @@ export default function CompressImageClient() {
         if (!bestOverall || blob.size > bestOverall.size) {
           bestOverall = blob;
         }
-        // Target ke 98% paas aa gaye to ruk jao
         if (bestOverall.size >= exactTarget * 0.98) {
           break;
         }
       }
     }
 
-    // Emergency - agar abhi tak nahi bana to aur chhota karke try karo
     if (!bestOverall) {
       let scale = 0.05;
       for (let i = 0; i < 15; i++) {
@@ -179,7 +187,6 @@ export default function CompressImageClient() {
       }
     }
 
-    // FINAL HARD CHECK - upar wala kabhi return mat karo
     if (bestOverall && bestOverall.size <= exactTarget) {
       return bestOverall;
     }
@@ -277,8 +284,8 @@ export default function CompressImageClient() {
     setPreview("");
     setError("");
     setOrigSize(0);
-    setTarget(20);
-    setCustomKB("20");
+    setTarget(defaultKB);
+    setCustomKB(String(defaultKB));
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -305,8 +312,8 @@ export default function CompressImageClient() {
       <main className="container">
         <section className="hero">
           <div className="badge">FREE • NO WATERMARK • BROWSER-BASED</div>
-          <h1>Image Compressor</h1>
-          <p>Compress JPG, PNG, and WebP images to your required file size.</p>
+          <h1>{heading}</h1>
+          <p>{subHeading}</p>
         </section>
 
         <section className="tool-card" aria-label="Image compressor">
@@ -360,7 +367,7 @@ export default function CompressImageClient() {
                     setTarget(Math.min(MAX_KB, Math.max(MIN_KB, number)));
                   }
                 }}
-                placeholder="20"
+                placeholder={String(defaultKB)}
               />
               <span>KB</span>
             </div>
