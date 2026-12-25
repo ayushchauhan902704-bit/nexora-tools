@@ -134,7 +134,17 @@ function dateLabel(date: Date) {
   });
 }
 
-export default function AgeCalculator() {
+export default function AgeCalculator({
+  heading = "Calculate Your Exact Age",
+  subheading = "Calculate your exact age in years, months, days, weeks, hours, minutes and seconds. Find your next birthday and countdown instantly.",
+  badge = "✦ FREE AGE CALCULATOR",
+  showSeo = true,
+}: {
+  heading?: string;
+  subheading?: string;
+  badge?: string;
+  showSeo?: boolean;
+}) {
   const [birth, setBirth] = useState("");
   const [asOf, setAsOf] = useState(todayString());
   const [error, setError] = useState("");
@@ -479,23 +489,10 @@ export default function AgeCalculator() {
 
       <main style={styles.main}>
         <section style={styles.hero}>
-          <div style={styles.badge}>
-            ✦ FREE AGE CALCULATOR
-          </div>
+          <div style={styles.badge}>{badge}</div>
 
-          <h1 style={styles.h1}>
-            Calculate Your{" "}
-            <span style={styles.pink}>
-              Exact Age
-            </span>
-          </h1>
-
-          <p style={styles.heroText}>
-            Calculate your exact age in years,
-            months, days, weeks, hours, minutes
-            and seconds. Find your next birthday
-            and countdown instantly.
-          </p>
+          <h1 style={styles.h1}>{heading}</h1>
+          <p style={styles.heroText}>{subheading}</p>
         </section>
 
         <section style={styles.tool}>
@@ -822,6 +819,8 @@ export default function AgeCalculator() {
           />
         </section>
 
+        {showSeo && (<>
+
         {/* SEO CONTENT */}
 
         <section style={styles.content}>
@@ -1105,6 +1104,8 @@ export default function AgeCalculator() {
             </a>
           </div>
         </section>
+
+        </>)}
       </main>
     </div>
   );
