@@ -489,7 +489,19 @@ function getRelationshipMessage(
   return `Every connection is unique. This ${label.toLowerCase()} result is simply for fun and entertainment.`;
 }
 
-export default function LoveCalculatorClient() {
+export default function LoveCalculatorClient({
+  heading = "Love Calculator for Everyone ❤️",
+  subheading = "Calculate a fun love, friendship, family or relationship match between any two names.",
+  badge = "💗 Free • Fun • For Everyone",
+  showSeo = true,
+  defaultRelationship = "crush",
+}: {
+  heading?: string;
+  subheading?: string;
+  badge?: string;
+  showSeo?: boolean;
+  defaultRelationship?: Relationship;
+}) {
   const [name1, setName1] =
     useState("");
 
@@ -503,9 +515,7 @@ export default function LoveCalculatorClient() {
     useState<Gender | "">("");
 
   const [relationship, setRelationship] =
-    useState<Relationship>(
-      "crush"
-    );
+    useState<Relationship>(defaultRelationship);
 
   const [loading, setLoading] =
     useState(false);
@@ -1618,7 +1628,7 @@ export default function LoveCalculatorClient() {
           }
 
           .gender-row {
-            gap: 6px;
+           gap: 6px;
           }
 
           .steps {
@@ -1656,7 +1666,6 @@ export default function LoveCalculatorClient() {
           }
         }
       `}</style>
-
       <header className="nav">
         <a
           href="/"
@@ -1677,21 +1686,9 @@ export default function LoveCalculatorClient() {
 
       <div className="container">
         <section className="hero">
-          <div className="badge">
-            💗 Free • Fun • For Everyone
-          </div>
-
-          <h1>
-            Love Calculator for
-            Everyone{" "}
-            <span>❤️</span>
-          </h1>
-
-          <p>
-            Calculate a fun love, friendship,
-            family or relationship match
-            between any two names.
-          </p>
+          <div className="badge">{badge}</div>
+          <h1>{heading}</h1>
+          <p>{subheading}</p>
         </section>
 
         <section className="card">
@@ -2100,6 +2097,7 @@ export default function LoveCalculatorClient() {
             )}
         </section>
 
+        {showSeo && (
         <section className="info-card">
           <h2>
             Love Calculator for Everyone
@@ -2187,6 +2185,7 @@ export default function LoveCalculatorClient() {
             compatibility.
           </p>
         </section>
+        )}
       </div>
     </main>
   );
