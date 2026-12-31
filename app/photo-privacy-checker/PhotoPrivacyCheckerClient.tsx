@@ -754,7 +754,6 @@ export default function PhotoPrivacyCheckerClient() {
                 )}
               </div>
             )}
-          )}
 
           <input
             ref={inputRef}
