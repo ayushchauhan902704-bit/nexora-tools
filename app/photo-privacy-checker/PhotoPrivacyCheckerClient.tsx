@@ -40,7 +40,7 @@ const SAFE_FIELDS = new Set([
   "significantbits", "pixelaspectratio", "palette", "transparency",
   "chromaticities", "vp8", "vp8l", "vp8x", "alph", "anim",
   "anmf", "iccp", "hasalpha", "hasanimation", "canvaswidth",
-  "canvasheight",
+  "canvasheight", "thumbnailwidth", "thumbnailheight",
 ]);
 
 function formatBytes(bytes: number) {
