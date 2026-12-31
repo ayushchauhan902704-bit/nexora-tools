@@ -25,7 +25,6 @@ type ScanResult = {
 const MAX_SIZE = 10 * 1024 * 1024;
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 
-// Fields that describe the picture itself, not the person.
 const SAFE_FIELDS = new Set([
   "orientation", "imagewidth", "imageheight", "exifimagewidth",
   "exifimageheight", "pixelxdimension", "pixelydimension",
@@ -141,11 +140,6 @@ function bytesDataUrl(bytes: Uint8Array) {
   return `data:image/jpeg;base64,${btoa(binary)}`;
 }
 
-/**
- * JPEG: drop every APP segment except the ones the picture needs
- * to display correctly (JFIF header, ICC colour profile, Adobe
- * colour transform). Compressed image data is never re-encoded.
- */
 function cleanJpegBytes(input: Uint8Array): Uint8Array {
   if (input.length < 4 || input[0] !== 0xff || input[1] !== 0xd8) {
     throw new Error("Invalid JPEG file.");
@@ -164,16 +158,13 @@ function cleanJpegBytes(input: Uint8Array): Uint8Array {
 
     const marker = input[offset++];
 
-    if (marker === 0xd9) break; // end of image before any scan data
+    if (marker === 0xd9) break;
 
     if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
       parts.push(input.slice(start, offset));
       continue;
     }
 
-    // Start of scan: keep everything up to the LAST end marker.
-    // Using the last one keeps progressive JPEGs intact, and drops
-    // anything hidden after the image ends.
     if (marker === 0xda) {
       let end = -1;
       for (let i = input.length - 2; i > start; i--) {
@@ -200,21 +191,18 @@ function cleanJpegBytes(input: Uint8Array): Uint8Array {
 
     if (marker >= 0xe0 && marker <= 0xef) {
       keep = false;
-      // APP0: standard JFIF header only (JFXX can hold a thumbnail)
       if (marker === 0xe0 && length >= 7) {
         keep = readText(input, offset + 2, 5) === "JFIF\u0000";
       }
-      // APP2: ICC colour profile only
       if (marker === 0xe2 && length >= 14) {
         keep = readText(input, offset + 2, 11) === "ICC_PROFILE";
       }
-      // APP14: Adobe colour transform, needed or colours invert
       if (marker === 0xee && length >= 7) {
         keep = readText(input, offset + 2, 5) === "Adobe";
       }
     }
 
-    if (marker === 0xfe) keep = false; // comment
+    if (marker === 0xfe) keep = false;
 
     if (keep) parts.push(input.slice(start, end));
     offset = end;
@@ -283,7 +271,6 @@ async function cleanJpeg(file: File, mode: Mode, orientation: number) {
 
   let output: string;
   try {
-    // Date and camera are read from the ORIGINAL photo
     output = piexif.insert(makeSafeExif(url, mode, orientation), strippedUrl);
   } catch {
     throw new Error("Could not safely rebuild JPEG metadata. Download blocked.");
@@ -296,12 +283,8 @@ async function cleanJpeg(file: File, mode: Mode, orientation: number) {
   return new Blob([toBuffer(dataUrlBytes(output))], { type: "image/jpeg" });
 }
 
-/**
- * PNG: keep display and animation chunks, drop metadata chunks.
- * Anything after the end chunk is dropped, data can hide there.
- */
 function cleanPng(bytes: Uint8Array) {
-  const signature = [STRIPPED binary array with 8 items];
+  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (bytes.length < 20) throw new Error("Invalid PNG file.");
 
   for (let i = 0; i < 8; i++) {
@@ -310,12 +293,9 @@ function cleanPng(bytes: Uint8Array) {
 
   const keep: Uint8Array[] = [bytes.slice(0, 8)];
   const remove = new Set(["eXIf", "tEXt", "zTXt", "iTXt", "tIME"]);
-
   const visual = new Set([
     "gAMA", "cHRM", "sRGB", "iCCP", "bKGD", "tRNS", "sBIT",
-    "pHYs", "PLTE", "sPLT", "hIST",
-    // animated PNG
-    "acTL", "fcTL", "fdAT",
+    "pHYs", "PLTE", "sPLT", "hIST", "acTL", "fcTL", "fdAT",
   ]);
 
   let offset = 8;
@@ -360,7 +340,6 @@ function cleanPng(bytes: Uint8Array) {
   return join(keep);
 }
 
-/** WebP: keep image, animation and colour chunks only. */
 function cleanWebp(bytes: Uint8Array) {
   if (
     bytes.length < 20 ||
@@ -402,7 +381,7 @@ function cleanWebp(bytes: Uint8Array) {
       const chunk = bytes.slice(offset, end);
       if (type === "VP8X") {
         if (length !== 10) throw new Error("Invalid WebP extended header.");
-        chunk[8] &= ~0x0c; // clear EXIF and XMP flags
+        chunk[8] &= ~0x0c;
       }
       chunks.push(chunk);
     }
@@ -541,7 +520,6 @@ export default function PhotoPrivacyCheckerClient() {
       const pasted = item?.getAsFile();
       if (pasted) void handleFile(pasted);
     };
-
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -562,8 +540,6 @@ export default function PhotoPrivacyCheckerClient() {
     setVerification("idle");
     setCleanedBlob(null);
 
-    // Local variable, not state: state would still hold the old value
-    // inside catch and overwrite the GPS warning.
     let outcome: Verification = "failed";
 
     try {
@@ -639,19 +615,16 @@ export default function PhotoPrivacyCheckerClient() {
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             PRIVATE · FREE · BROWSER-BASED
           </div>
-
           <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
             Photo Privacy Checker
             <span className="block bg-gradient-to-r from-violet-600 to-fuchsia-500 bg-clip-text text-transparent">
               &amp; Metadata Cleaner
             </span>
           </h1>
-
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
             Check your photos for hidden location and personal information.
             Remove supported metadata before sharing pictures online.
           </p>
-
           <div className="mt-5 flex flex-wrap justify-center gap-3 text-xs font-medium text-slate-500">
             <span>✓ No account</span>
             <span>✓ No server upload</span>
@@ -671,16 +644,10 @@ export default function PhotoPrivacyCheckerClient() {
               }}
               className="group flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-200 bg-violet-50/50 px-5 text-center transition hover:border-violet-400 hover:bg-violet-50"
             >
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
-                📷
-              </div>
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">📷</div>
               <span className="text-lg font-extrabold">Choose a photo to check</span>
-              <span className="mt-2 text-sm text-slate-500">
-                JPG, PNG or WebP · Maximum 10 MB
-              </span>
-              <span className="mt-1 text-xs text-slate-400">
-                Drag and drop, or paste a copied image
-              </span>
+              <span className="mt-2 text-sm text-slate-500">JPG, PNG or WebP · Maximum 10 MB</span>
+              <span className="mt-1 text-xs text-slate-400">Drag and drop, or paste a copied image</span>
               <span className="mt-5 rounded-xl bg-violet-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition group-hover:bg-violet-700">
                 Select Photo
               </span>
@@ -690,26 +657,16 @@ export default function PhotoPrivacyCheckerClient() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-extrabold">Selected photo</p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {formatBytes(file.size)} · {file.type}
-                  </p>
+                  <p className="mt-1 text-xs text-slate-500">{formatBytes(file.size)} · {file.type}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
-                >
+                <button type="button" onClick={reset} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">
                   Remove photo
                 </button>
               </div>
 
               <div className="mt-5 overflow-hidden rounded-2xl bg-slate-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={preview}
-                  alt="Selected photo preview"
-                  className="mx-auto max-h-[360px] w-full object-contain"
-                />
+                <img src={preview} alt="Selected photo preview" className="mx-auto max-h-[360px] w-full object-contain" />
               </div>
 
               {loading && (
@@ -720,21 +677,11 @@ export default function PhotoPrivacyCheckerClient() {
 
               {scan && !loading && (
                 <div className="mt-6">
-                  <div
-                    className={`rounded-2xl border p-5 ${
-                      scan.gps
-                        ? "border-red-200 bg-red-50"
-                        : "border-emerald-200 bg-emerald-50"
-                    }`}
-                  >
+                  <div className={`rounded-2xl border p-5 ${scan.gps ? "border-red-200 bg-red-50" : "border-emerald-200 bg-emerald-50"}`}>
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">{scan.gps ? "⚠️" : "✓"}</span>
                       <div>
-                        <p
-                          className={`text-lg font-black ${
-                            scan.gps ? "text-red-700" : "text-emerald-700"
-                          }`}
-                        >
+                        <p className={`text-lg font-black ${scan.gps ? "text-red-700" : "text-emerald-700"}`}>
                           {scan.gps ? "LOCATION MILI" : "No GPS location detected"}
                         </p>
                         <p className="mt-1 text-xs text-slate-600">
@@ -747,31 +694,20 @@ export default function PhotoPrivacyCheckerClient() {
 
                     {scan.gps && (
                       <div className="mt-4 rounded-xl border border-red-200 bg-white p-4">
-                        <p className="text-xs font-bold uppercase tracking-wide text-red-600">
-                          Detected coordinates
-                        </p>
+                        <p className="text-xs font-bold uppercase tracking-wide text-red-600">Detected coordinates</p>
                         <p className="mt-2 break-all font-mono text-sm font-semibold text-slate-800">
                           {scan.latitude}, {scan.longitude}
                         </p>
-
                         {isZeroZero && (
                           <p className="mt-2 text-xs leading-5 text-amber-700">
-                            Ye 0, 0 hai. Kuch phone location na milne par yahi likh
-                            dete hain, to ye asli jagah nahi bhi ho sakti.
+                            Ye 0, 0 hai. Kuch phone location na milne par yahi likh dete hain, to ye asli jagah nahi bhi ho sakti.
                           </p>
                         )}
-
-                        <a
-                          href={mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-4 inline-flex rounded-lg bg-red-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-red-700"
-                        >
+                        <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-lg bg-red-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-red-700">
                           View on Google Maps ↗
                         </a>
                         <p className="mt-3 text-xs leading-5 text-slate-500">
-                          Map par click karne se ye coordinates Google ko bheje
-                          jayenge. Location share nahi karna chahte to click na karein.
+                          Map par click karne se ye coordinates Google ko bheje jayenge. Location share nahi karna chahte to click na karein.
                         </p>
                       </div>
                     )}
@@ -799,21 +735,11 @@ export default function PhotoPrivacyCheckerClient() {
                         ["Camera model", scan.model || "Not detected"],
                         ["Date taken", scan.date || "Not detected"],
                         ["Software", scan.software || "Not detected"],
-                        [
-                          "Image dimensions",
-                          scan.width && scan.height
-                            ? `${scan.width} × ${scan.height}`
-                            : "Not detected",
-                        ],
+                        ["Image dimensions", scan.width && scan.height ? `${scan.width} × ${scan.height}` : "Not detected"],
                       ].map(([label, value]) => (
-                        <div
-                          key={label}
-                          className="flex items-start justify-between gap-4 border-b border-slate-100 pb-2 last:border-0 last:pb-0"
-                        >
+                        <div key={label} className="flex items-start justify-between gap-4 border-b border-slate-100 pb-2 last:border-0 last:pb-0">
                           <span className="text-slate-500">{label}</span>
-                          <span className="max-w-[55%] break-words text-right font-semibold text-slate-800">
-                            {value}
-                          </span>
+                          <span className="max-w-[55%] break-words text-right font-semibold text-slate-800">{value}</span>
                         </div>
                       ))}
                     </div>
@@ -824,53 +750,30 @@ export default function PhotoPrivacyCheckerClient() {
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          setMode("location");
-                          setCleanedBlob(null);
-                          setVerification("idle");
-                          setError("");
-                        }}
-                        className={`rounded-xl border p-4 text-left transition ${
-                          mode === "location"
-                            ? "border-violet-500 bg-violet-50 ring-2 ring-violet-100"
-                            : "border-slate-200 hover:border-violet-200"
-                        }`}
+                        onClick={() => { setMode("location"); setCleanedBlob(null); setVerification("idle"); setError(""); }}
+                        className={`rounded-xl border p-4 text-left transition ${mode === "location" ? "border-violet-500 bg-violet-50 ring-2 ring-violet-100" : "border-slate-200 hover:border-violet-200"}`}
                       >
                         <span className="text-sm font-extrabold">Remove location</span>
                         <span className="mt-2 block text-xs leading-5 text-slate-500">
-                          Removes supported embedded metadata. JPEG camera and date
-                          details are retained.
+                          Removes supported embedded metadata. JPEG camera and date details are retained.
                         </span>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => {
-                          setMode("all");
-                          setCleanedBlob(null);
-                          setVerification("idle");
-                          setError("");
-                        }}
-                        className={`rounded-xl border p-4 text-left transition ${
-                          mode === "all"
-                            ? "border-violet-500 bg-violet-50 ring-2 ring-violet-100"
-                            : "border-slate-200 hover:border-violet-200"
-                        }`}
+                        onClick={() => { setMode("all"); setCleanedBlob(null); setVerification("idle"); setError(""); }}
+                        className={`rounded-xl border p-4 text-left transition ${mode === "all" ? "border-violet-500 bg-violet-50 ring-2 ring-violet-100" : "border-slate-200 hover:border-violet-200"}`}
                       >
-                        <span className="text-sm font-extrabold">
-                          Remove all supported metadata
-                        </span>
+                        <span className="text-sm font-extrabold">Remove all supported metadata</span>
                         <span className="mt-2 block text-xs leading-5 text-slate-500">
-                          Removes supported EXIF, GPS, XMP, IPTC, comments and
-                          metadata chunks.
+                          Removes supported EXIF, GPS, XMP, IPTC, comments and metadata chunks.
                         </span>
                       </button>
                     </div>
 
                     {file.type !== "image/jpeg" && mode === "location" && (
                       <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-800">
-                        PNG and WebP cleaning removes supported metadata rather than
-                        selectively retaining camera or date details.
+                        PNG and WebP cleaning removes supported metadata rather than selectively retaining camera or date details.
                       </p>
                     )}
 
@@ -880,19 +783,13 @@ export default function PhotoPrivacyCheckerClient() {
                       disabled={cleaning || loading}
                       className="mt-5 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-violet-200 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {cleaning
-                        ? "Cleaning and verifying..."
-                        : mode === "all"
-                        ? "Remove All Supported Metadata"
-                        : "Remove Location"}
+                      {cleaning ? "Cleaning and verifying..." : mode === "all" ? "Remove All Supported Metadata" : "Remove Location"}
                     </button>
                   </div>
 
                   {verification === "passed" && cleanedBlob && (
                     <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-                      <p className="text-lg font-black text-emerald-800">
-                        ✓ Verification passed
-                      </p>
+                      <p className="text-lg font-black text-emerald-800">✓ Verification passed</p>
                       <p className="mt-2 text-sm leading-6 text-emerald-800">
                         No readable GPS coordinates were detected after cleaning.
                         {mode === "all"
@@ -900,12 +797,7 @@ export default function PhotoPrivacyCheckerClient() {
                           : " The supported metadata checks passed."}{" "}
                         Review the downloaded image before sharing.
                       </p>
-                      <button
-                        type="button"
-                        onClick={download}
-                        disabled={!downloadAllowed}
-                        className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700 disabled:opacity-50"
-                      >
+                      <button type="button" onClick={download} disabled={!downloadAllowed} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-700 disabled:opacity-50">
                         Download {outputName(file.type)}
                       </button>
                     </div>
@@ -936,21 +828,15 @@ export default function PhotoPrivacyCheckerClient() {
           />
 
           {error && (
-            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              {error}
-            </p>
+            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>
           )}
         </section>
 
         <section className="mx-auto mt-12 max-w-3xl">
-          <h2 className="text-center text-2xl font-black">
-            Your photos can reveal more than you think
-          </h2>
+          <h2 className="text-center text-2xl font-black">Your photos can reveal more than you think</h2>
           <p className="mt-3 text-center text-sm leading-7 text-slate-600">
-            Image metadata is extra information stored alongside a picture.
-            It may include details about the device, time and location.
+            Image metadata is extra information stored alongside a picture. It may include details about the device, time and location.
           </p>
-
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
               { icon: "📍", title: "GPS location", desc: "Coordinates may reveal where a photo was taken." },
@@ -985,9 +871,7 @@ export default function PhotoPrivacyCheckerClient() {
         </section>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-6 text-slate-500">
-          NEXORA processes supported image files in your browser. Metadata
-          detection and removal depend on the image format and its internal
-          structure. Always review sensitive photos before sharing.
+          NEXORA processes supported image files in your browser. Metadata detection and removal depend on the image format and its internal structure. Always review sensitive photos before sharing.
         </p>
       </div>
     </main>
