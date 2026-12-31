@@ -109,7 +109,11 @@ function toBuffer(bytes: Uint8Array): ArrayBuffer {
 }
 
 function readText(bytes: Uint8Array, start: number, length: number) {
-  return String.fromCharCode(...bytes.subarray(start, start + length));
+  let text = "";
+  for (let i = 0; i < length; i++) {
+    text += String.fromCharCode(bytes[start + i]);
+  }
+  return text;
 }
 
 function join(parts: Uint8Array[]) {
@@ -133,9 +137,8 @@ function dataUrlBytes(url: string) {
 
 function bytesDataUrl(bytes: Uint8Array) {
   let binary = "";
-  const size = 0x8000;
-  for (let i = 0; i < bytes.length; i += size) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + size));
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
   }
   return `data:image/jpeg;base64,${btoa(binary)}`;
 }
